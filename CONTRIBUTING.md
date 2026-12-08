@@ -13,6 +13,7 @@ python3 -m py_compile scripts/validate_skills.py tests/test_skills.py \
   skills/project-skill-curator/scripts/*.py \
   skills/rapport-fr/scripts/check_integrity.py
 bash -n skills/project-skill-curator/scripts/sync_vault.sh
+bash -n scripts/install_global.sh
 ```
 
 If you modify the Beamer starter under `skills/editorial-animated-beamer/assets/template/`, verify it in a temporary copy (never commit `build/` artifacts):
