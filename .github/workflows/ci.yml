@@ -23,6 +23,7 @@ jobs:
             skills/project-skill-curator/scripts/*.py \
             skills/rapport-fr/scripts/check_integrity.py
           bash -n skills/project-skill-curator/scripts/sync_vault.sh
+          bash -n scripts/install_global.sh
 
   latex-template:
     runs-on: ubuntu-latest

@@ -236,5 +236,28 @@ class TestRapportFrIntegrity(unittest.TestCase):
             self.assertIn("numbers", proc.stdout)
 
 
+class TestGlobalSkillsManifest(unittest.TestCase):
+    def test_manifest_entries_and_dry_run_installer(self) -> None:
+        manifest = REPO_ROOT / "global-skills.tsv"
+        self.assertTrue(manifest.is_file())
+        with manifest.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertGreaterEqual(len(rows), 25)
+        own_skills = {r["skill"] for r in rows if r["scope"] == "own"}
+        repo_skills = {p.name for p in (REPO_ROOT / "skills").iterdir() if p.is_dir()}
+        self.assertEqual(own_skills, repo_skills)
+        for row in rows:
+            self.assertIn(row["scope"], {"own", "third-party"})
+            self.assertRegex(row["source"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+            self.assertTrue(row["description"].strip())
+
+        installer = REPO_ROOT / "scripts" / "install_global.sh"
+        proc = subprocess.run(["bash", str(installer), "--dry-run"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("jonathan-is-working/agent-skills", proc.stdout)
+        self.assertIn("JuliusBrussee/caveman", proc.stdout)
+        self.assertIn("gvsrusa/teardown", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

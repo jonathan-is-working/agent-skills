@@ -1,0 +1,29 @@
+skill	source	scope	description
+project-skill-curator	jonathan-is-working/agent-skills	own	Evidence-gated skill curation from an audited local skill vault
+public-ready	jonathan-is-working/agent-skills	own	Repository audit, security scan, CI, README, and dual-licensing polish
+github-publish	jonathan-is-working/agent-skills	own	Strict PASS/BLOCK pre-publication Git and GitHub security gate
+editorial-animated-beamer	jonathan-is-working/agent-skills	own	Editorial 16:9 animated LaTeX Beamer starter with handout variant
+slide-design	jonathan-is-working/agent-skills	own	Format-agnostic assertion-evidence slide design and anti-slop QA
+beamer-presentation	jonathan-is-working/agent-skills	own	LaTeX Beamer themes, overlay stability, and PDF verification
+latex-report	jonathan-is-working/agent-skills	own	Technical and academic LaTeX reports, classes, and latexmk checks
+rapport-fr	jonathan-is-working/agent-skills	own	French academic report audit/rewrite with blocking integrity script
+bon-francais	jonathan-is-working/agent-skills	own	Idiomatic French proofreading preserving author voice and LaTeX markup
+anti-ai-slop	jonathan-is-working/agent-skills	own	French prose de-sloppification preserving voice and facts
+no-ai-slop	jonathan-is-working/agent-skills	own	Strips vague marketing filler and decorative copy from product UIs
+agent-browser	vercel-labs/agent-browser	third-party	Browser automation CLI for web testing, scraping, and QA
+find-skills	vercel-labs/skills	third-party	Discover and install Agent Skills from the open ecosystem
+vercel-react-best-practices	vercel-labs/agent-skills	third-party	React and Next.js performance optimization guidelines
+web-design-guidelines	vercel-labs/agent-skills	third-party	Web interface, UX, and accessibility guidelines audit
+frontend-design	anthropics/skills	third-party	Distinctive, intentional visual direction for web interfaces
+caveman	JuliusBrussee/caveman	third-party	Ultra-compressed token-efficient communication mode
+caveman-commit	JuliusBrussee/caveman	third-party	Ultra-compressed Conventional Commits message generator
+caveman-compress	JuliusBrussee/caveman	third-party	Compress memory files (AGENTS.md, CLAUDE.md) to save tokens
+caveman-help	JuliusBrussee/caveman	third-party	Quick-reference card for caveman modes and commands
+caveman-review	JuliusBrussee/caveman	third-party	One-line actionable code review comments
+compress	JuliusBrussee/caveman	third-party	Natural-language memory file compression helper
+grill-me	mattpocock/skills	third-party	Relentless interactive design interview to resolve open branches
+zoom-out	mattpocock/skills	third-party	Step back from local details to review architecture and goals
+improve	shadcn/improve	third-party	Read-only senior codebase audit producing prioritized handoff plans
+git-commit	github/awesome-copilot	third-party	Conventional Commit analysis and intelligent staging
+understand-anything-knowledge-graph	aradotso/trending-skills	third-party	Turn a codebase into an interactive visual knowledge graph
+teardown	gvsrusa/teardown	third-party	Interactive isometric exploded-view HTML hardware/product teardowns
