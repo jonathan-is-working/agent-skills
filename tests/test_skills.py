@@ -237,26 +237,48 @@ class TestRapportFrIntegrity(unittest.TestCase):
 
 
 class TestGlobalSkillsManifest(unittest.TestCase):
-    def test_manifest_entries_and_dry_run_installer(self) -> None:
+    def test_manifest_entries_pins_and_dry_run_installer(self) -> None:
         manifest = REPO_ROOT / "global-skills.tsv"
         self.assertTrue(manifest.is_file())
         with manifest.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertGreaterEqual(len(rows), 25)
+        self.assertEqual(len(rows), 28)
         own_skills = {r["skill"] for r in rows if r["scope"] == "own"}
         repo_skills = {p.name for p in (REPO_ROOT / "skills").iterdir() if p.is_dir()}
         self.assertEqual(own_skills, repo_skills)
         for row in rows:
+            self.assertTrue(row["category"].strip())
             self.assertIn(row["scope"], {"own", "third-party"})
             self.assertRegex(row["source"], r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+            if row["scope"] == "third-party":
+                self.assertRegex(row["commit"], r"^[0-9a-f]{40}$")
+            else:
+                self.assertEqual(row["commit"], "local")
             self.assertTrue(row["description"].strip())
 
         installer = REPO_ROOT / "scripts" / "install_global.sh"
         proc = subprocess.run(["bash", str(installer), "--dry-run"], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("jonathan-is-working/agent-skills", proc.stdout)
-        self.assertIn("JuliusBrussee/caveman", proc.stdout)
-        self.assertIn("gvsrusa/teardown", proc.stdout)
+        self.assertIn("verify JuliusBrussee/caveman@", proc.stdout)
+        self.assertIn("verify gvsrusa/teardown@", proc.stdout)
+
+    def test_installer_rejects_unpinned_third_party_manifest(self) -> None:
+        installer = REPO_ROOT / "scripts" / "install_global.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_manifest = Path(tmp) / "bad.tsv"
+            bad_manifest.write_text(
+                "category\tskill\tsource\tscope\tcommit\tdescription\n"
+                "Demo\tdemo-skill\tacme/demo\tthird-party\tmain\tUnpinned floating ref\n",
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                ["bash", str(installer), "--dry-run", "--manifest", str(bad_manifest)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("40-char commit SHA", proc.stderr)
 
 
 if __name__ == "__main__":

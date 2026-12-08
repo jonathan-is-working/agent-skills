@@ -1,29 +1,29 @@
-skill	source	scope	description
-project-skill-curator	jonathan-is-working/agent-skills	own	Evidence-gated skill curation from an audited local skill vault
-public-ready	jonathan-is-working/agent-skills	own	Repository audit, security scan, CI, README, and dual-licensing polish
-github-publish	jonathan-is-working/agent-skills	own	Strict PASS/BLOCK pre-publication Git and GitHub security gate
-editorial-animated-beamer	jonathan-is-working/agent-skills	own	Editorial 16:9 animated LaTeX Beamer starter with handout variant
-slide-design	jonathan-is-working/agent-skills	own	Format-agnostic assertion-evidence slide design and anti-slop QA
-beamer-presentation	jonathan-is-working/agent-skills	own	LaTeX Beamer themes, overlay stability, and PDF verification
-latex-report	jonathan-is-working/agent-skills	own	Technical and academic LaTeX reports, classes, and latexmk checks
-rapport-fr	jonathan-is-working/agent-skills	own	French academic report audit/rewrite with blocking integrity script
-bon-francais	jonathan-is-working/agent-skills	own	Idiomatic French proofreading preserving author voice and LaTeX markup
-anti-ai-slop	jonathan-is-working/agent-skills	own	French prose de-sloppification preserving voice and facts
-no-ai-slop	jonathan-is-working/agent-skills	own	Strips vague marketing filler and decorative copy from product UIs
-agent-browser	vercel-labs/agent-browser	third-party	Browser automation CLI for web testing, scraping, and QA
-find-skills	vercel-labs/skills	third-party	Discover and install Agent Skills from the open ecosystem
-vercel-react-best-practices	vercel-labs/agent-skills	third-party	React and Next.js performance optimization guidelines
-web-design-guidelines	vercel-labs/agent-skills	third-party	Web interface, UX, and accessibility guidelines audit
-frontend-design	anthropics/skills	third-party	Distinctive, intentional visual direction for web interfaces
-caveman	JuliusBrussee/caveman	third-party	Ultra-compressed token-efficient communication mode
-caveman-commit	JuliusBrussee/caveman	third-party	Ultra-compressed Conventional Commits message generator
-caveman-compress	JuliusBrussee/caveman	third-party	Compress memory files (AGENTS.md, CLAUDE.md) to save tokens
-caveman-help	JuliusBrussee/caveman	third-party	Quick-reference card for caveman modes and commands
-caveman-review	JuliusBrussee/caveman	third-party	One-line actionable code review comments
-compress	JuliusBrussee/caveman	third-party	Natural-language memory file compression helper
-grill-me	mattpocock/skills	third-party	Relentless interactive design interview to resolve open branches
-zoom-out	mattpocock/skills	third-party	Step back from local details to review architecture and goals
-improve	shadcn/improve	third-party	Read-only senior codebase audit producing prioritized handoff plans
-git-commit	github/awesome-copilot	third-party	Conventional Commit analysis and intelligent staging
-understand-anything-knowledge-graph	aradotso/trending-skills	third-party	Turn a codebase into an interactive visual knowledge graph
-teardown	gvsrusa/teardown	third-party	Interactive isometric exploded-view HTML hardware/product teardowns
+category	skill	source	scope	commit	description
+Curation & Discovery	project-skill-curator	jonathan-is-working/agent-skills	own	local	Evidence-gated skill curation from an audited local skill vault
+Curation & Discovery	find-skills	vercel-labs/skills	third-party	fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b	Discover and install Agent Skills from the open ecosystem
+Publishing & Git	public-ready	jonathan-is-working/agent-skills	own	local	Repository audit, security scan, CI, README, and dual-licensing polish
+Publishing & Git	github-publish	jonathan-is-working/agent-skills	own	local	Strict PASS/BLOCK pre-publication Git and GitHub security gate
+Publishing & Git	git-commit	github/awesome-copilot	third-party	ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268	Conventional Commit analysis and intelligent staging
+Slides & LaTeX	editorial-animated-beamer	jonathan-is-working/agent-skills	own	local	Editorial 16:9 animated LaTeX Beamer starter with handout variant
+Slides & LaTeX	slide-design	jonathan-is-working/agent-skills	own	local	Format-agnostic assertion-evidence slide design and anti-slop QA
+Slides & LaTeX	beamer-presentation	jonathan-is-working/agent-skills	own	local	LaTeX Beamer themes, overlay stability, and PDF verification
+Slides & LaTeX	latex-report	jonathan-is-working/agent-skills	own	local	Technical and academic LaTeX reports, classes, and latexmk checks
+Writing & Anti-Slop	rapport-fr	jonathan-is-working/agent-skills	own	local	French academic report audit/rewrite with blocking integrity script
+Writing & Anti-Slop	bon-francais	jonathan-is-working/agent-skills	own	local	Idiomatic French proofreading preserving author voice and LaTeX markup
+Writing & Anti-Slop	anti-ai-slop	jonathan-is-working/agent-skills	own	local	French prose de-sloppification preserving voice and facts
+Writing & Anti-Slop	no-ai-slop	jonathan-is-working/agent-skills	own	local	Strips vague marketing filler and decorative copy from product UIs
+UI & Frontend	frontend-design	anthropics/skills	third-party	c82f95bc9d46711013adb11f692bcd915f559ce0	Distinctive, intentional visual direction for web interfaces
+UI & Frontend	vercel-react-best-practices	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	React and Next.js performance optimization guidelines
+UI & Frontend	web-design-guidelines	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	Web interface, UX, and accessibility guidelines audit
+UI & Frontend	agent-browser	vercel-labs/agent-browser	third-party	5e837c34b155d745e8d21b3e16726b53feded2b9	Browser automation CLI for web testing and QA (use isolated profiles)
+Architecture & Review	grill-me	mattpocock/skills	third-party	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	Relentless interactive design interview to resolve open branches
+Architecture & Review	zoom-out	mattpocock/skills	third-party	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	Step back from local details to review architecture and goals
+Architecture & Review	improve	shadcn/improve	third-party	cac56e1ebd3c279aa9153616cfeac7b174ab90f9	Read-only senior codebase audit producing prioritized handoff plans
+Architecture & Review	understand-anything-knowledge-graph	aradotso/trending-skills	third-party	c61b1a456af4015e9a367e0245292281bb3c87d9	Turn a codebase into an interactive visual knowledge graph
+Token Efficiency	caveman	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Ultra-compressed token-efficient communication mode
+Token Efficiency	caveman-commit	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Ultra-compressed Conventional Commits message generator
+Token Efficiency	caveman-compress	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Compress memory files (AGENTS.md, CLAUDE.md) to save tokens
+Token Efficiency	caveman-help	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Quick-reference card for caveman modes and commands
+Token Efficiency	caveman-review	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	One-line actionable code review comments
+Token Efficiency	compress	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Natural-language memory file compression helper
+Visual Explainers	teardown	gvsrusa/teardown	third-party	3af5d97d96fea98b0f12e264eead1178c0ed61fd	Interactive isometric exploded-view HTML hardware/product teardowns

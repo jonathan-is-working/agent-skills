@@ -30,7 +30,7 @@ TEXT_EXT = {
 
 
 def git(path, *args):
-    proc = subprocess.run(['git', '-C', str(path), *args], capture_output=True, text=True)
+    proc = subprocess.run(['git', '-C', str(path), *args], capture_output=True, text=True, timeout=15)
     return proc.stdout.strip() if proc.returncode == 0 else ''
 
 

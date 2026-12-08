@@ -277,6 +277,7 @@ def main() -> None:
             capture_output=True,
             text=True,
             check=True,
+            timeout=15,
         ).stdout.strip()
         rel = target.relative_to(repo_root).as_posix()
         before = subprocess.run(
@@ -284,6 +285,7 @@ def main() -> None:
             capture_output=True,
             text=True,
             check=True,
+            timeout=15,
         ).stdout
         sys.exit(1 if compare(f"HEAD:{rel}", before, rel, target.read_text(encoding="utf-8")) else 0)
     all_lengths = []
