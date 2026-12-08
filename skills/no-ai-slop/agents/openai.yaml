@@ -1,0 +1,4 @@
+interface:
+  display_name: "No AI Slop"
+  short_description: "Keep product UI copy concise and useful"
+  default_prompt: "Remove filler copy, vague marketing language, and decorative text from this UI."
