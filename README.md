@@ -2,19 +2,20 @@
 
 # 🧩 agent-skills
 
-**Personal Agent Skills collection, global stack manifest, and audited local skill curation.**
-_Powered by [`project-skill-curator`](skills/project-skill-curator/SKILL.md) — built for Claude Code, Codex, Antigravity, and `agentskills.io`-compatible agents._
+**Personal Agent Skills collection, SHA-pinned global workflow stack, and audited local skill vault.**
+_28 global skills (11 authored + 17 pinned third-party) + 1,013 indexed vault skills across 53 repositories — built for Claude Code, Codex, and Antigravity._
 
 [![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/agent-skills/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/agent-skills/actions/workflows/ci.yml)
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-spec_compliant-6548F5?style=for-the-badge)](https://agentskills.io)
+[![Global Skills](https://img.shields.io/badge/Global_Skills-28-6548F5?style=for-the-badge)](#-global-skills-stack-28)
+[![Vault Skills](https://img.shields.io/badge/Vault_Skills-1%2C013-0F766E?style=for-the-badge)](#-local-skill-vault-1013-skills-across-53-repos)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
 
 <p align="center">
   <a href="#-project-skill-curator">Skill Curator</a> •
-  <a href="#-global-skills-stack">Global Stack</a> •
+  <a href="#-global-skills-stack-28">Global Stack</a> •
+  <a href="#-local-skill-vault-1013-skills-across-53-repos">Vault Categories</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#%EF%B8%8F-commands">Commands</a> •
-  <a href="#-contributing">Contributing</a> •
   <a href="#-license">License</a>
 </p>
 
@@ -24,11 +25,11 @@ _Powered by [`project-skill-curator`](skills/project-skill-curator/SKILL.md) —
 
 ## 🧭 Project Skill Curator
 
-Installing dozens of skills globally bloats context windows, triggers conflicting routers, and exposes projects to unreviewed third-party prompts. [`project-skill-curator`](skills/project-skill-curator/SKILL.md) keeps external skills in an **offline, read-only vault** and copies only **0–3 justified skills per pass** into a project.
+Installing hundreds of skills globally bloats context windows, triggers conflicting routers, and exposes projects to unreviewed third-party prompts. [`project-skill-curator`](skills/project-skill-curator/SKILL.md) keeps external skills in an **offline, read-only vault** and copies only **0–3 justified skills per pass** into a project.
 
 ### Workflow
 
-1. **Build a local read-only vault** from the bundled 53-repo manifest (`assets/starter-repos.tsv`) — shallow clones with `core.hooksPath=/dev/null` and zero script execution:
+1. **Build a local read-only vault** from [`starter-repos.tsv`](skills/project-skill-curator/assets/starter-repos.tsv) — shallow clones with `core.hooksPath=/dev/null` and zero script execution:
    ```sh
    export SKILL_VAULT_DIR="$HOME/.local/share/skill-vault"
    bash skills/project-skill-curator/scripts/sync_vault.sh skills/project-skill-curator/assets/starter-repos.tsv "$SKILL_VAULT_DIR"
@@ -37,45 +38,59 @@ Installing dozens of skills globally bloats context windows, triggers conflictin
    ```
 2. **Inspect the project & query the vault** (`vault.py search --query "..."`) to retrieve candidates with their exact `SKILL.md` SHA-256 and static audit reports.
 3. **Evaluate finalists on four gates**: immediate task need, concrete file evidence in the project, distinct value over existing skills, and portable dependencies.
-4. **Install atomically with provenance** via a JSON selection plan (`--dry-run`, then `--apply`):
-   - Rejects symlinks, path traversal, escaping relative references, duplicates, and SHA-256 mismatches.
-   - Preserves upstream licenses in `.curator-provenance/` and writes `.project-skill-curator.json` with commit, hashes, and justification.
+4. **Install atomically with provenance** via a JSON selection plan (`--dry-run`, then `--apply`): rejects symlinks, path traversal, escaping relative links, duplicates, and SHA-256 mismatches; preserves upstream licenses in `.curator-provenance/` and writes `.project-skill-curator.json`.
 
 ---
 
-## 🌍 Global Skills Stack
+## 🌍 Global Skills Stack (28)
 
-The complete global stack — **11 authored skills** in [`skills/`](skills/) plus **17 third-party skills** referenced from upstream GitHub repositories — is tracked in [`global-skills.tsv`](global-skills.tsv) and installed in one command with [`scripts/install_global.sh`](scripts/install_global.sh).
+Tracked in [`global-skills.tsv`](global-skills.tsv) with **40-char upstream commit SHA pinning** for every third-party repo (`scripts/install_global.sh` fails closed on upstream drift unless `--allow-unpinned` is passed).
 
-| Source | Skills |
-| :--- | :--- |
-| [`jonathan-is-working/agent-skills`](skills/) | `project-skill-curator`, `public-ready`, `github-publish`, `editorial-animated-beamer`, `slide-design`, `beamer-presentation`, `latex-report`, `rapport-fr`, `bon-francais`, `anti-ai-slop`, `no-ai-slop` |
-| [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | `caveman`, `caveman-commit`, `caveman-compress`, `caveman-help`, `caveman-review`, `compress` |
-| [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) | `vercel-react-best-practices`, `web-design-guidelines` |
-| [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) | `agent-browser` |
-| [`vercel-labs/skills`](https://github.com/vercel-labs/skills) | `find-skills` |
-| [`anthropics/skills`](https://github.com/anthropics/skills) | `frontend-design` |
-| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grill-me`, `zoom-out` |
-| [`shadcn/improve`](https://github.com/shadcn/improve) | `improve` |
-| [`github/awesome-copilot`](https://github.com/github/awesome-copilot) | `git-commit` |
-| [`aradotso/trending-skills`](https://github.com/aradotso/trending-skills) | `understand-anything-knowledge-graph` |
-| [`gvsrusa/teardown`](https://github.com/gvsrusa/teardown) | `teardown` |
+| Category | Count | Skills | Sources |
+| :--- | :---: | :--- | :--- |
+| **Curation & Discovery** | 2 | `project-skill-curator`, `find-skills` | `own`, [`vercel-labs/skills`](https://github.com/vercel-labs/skills) |
+| **Publishing & Git** | 3 | `public-ready`, `github-publish`, `git-commit` | `own`, [`github/awesome-copilot`](https://github.com/github/awesome-copilot) |
+| **Slides & LaTeX** | 4 | `editorial-animated-beamer`, `slide-design`, `beamer-presentation`, `latex-report` | `own` |
+| **Writing & Anti-Slop** | 4 | `rapport-fr`, `bon-francais`, `anti-ai-slop`, `no-ai-slop` | `own` |
+| **UI & Frontend** | 4 | `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines`, `agent-browser` _(isolated profiles)_ | [`anthropics/skills`](https://github.com/anthropics/skills), [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) |
+| **Architecture & Review** | 4 | `grill-me`, `zoom-out`, `improve`, `understand-anything-knowledge-graph` | [`mattpocock/skills`](https://github.com/mattpocock/skills), [`shadcn/improve`](https://github.com/shadcn/improve), [`aradotso/trending-skills`](https://github.com/aradotso/trending-skills) |
+| **Token Efficiency** | 6 | `caveman`, `caveman-commit`, `caveman-compress`, `caveman-help`, `caveman-review`, `compress` | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) |
+| **Visual Explainers** | 1 | `teardown` | [`gvsrusa/teardown`](https://github.com/gvsrusa/teardown) |
+
+---
+
+## 🏛️ Local Skill Vault (1,013 Skills across 53 Repos)
+
+Inactive by default and installed per-project on demand via `project-skill-curator` (full manifest in [`starter-repos.tsv`](skills/project-skill-curator/assets/starter-repos.tsv)):
+
+| Category | Repos | Indexed Skills | Highlights |
+| :--- | :---: | :---: | :--- |
+| **00 · Meta-skills & Orchestration** | 9 | 201 | Planning, TDD, context engineering, `SkillSpector` security scanner |
+| **01 · Founder, Strategy & Product** | 6 | 265 | Customer discovery, PRDs, pricing, pitch deck review, red-teaming, fundraising |
+| **02 · UX/UI & Anti-Slop** | 6 | 58 | Design direction, layout critique, micro-interactions, de-slopping |
+| **03 · Web, Browser & Quality** | 3 | 27 | React/Next.js, Core Web Vitals, Lighthouse, accessibility, browser QA |
+| **04 · Backend, Security & Auth** | 5 | 103 | Postgres/Supabase, Stripe, Better Auth, security audits, Sentry |
+| **05 · Mobile iOS / Android** | 4 | 165 | Expo, React Native performance, SwiftUI, native Apple audits |
+| **06 · Desktop macOS / Cross-Platform** | 3 | 32 | Native macOS, Tauri v2, secure Electron IPC & packaging |
+| **07 · Video, Remotion & Motion** | 13 | 88 | Remotion, launch films, kinetic typography, Manim, FFmpeg pipelines |
+| **08 · Marketing & Monetization** | 1 | 53 | Copywriting, SEO, CRO, landing pages, pricing, ASO, analytics |
+| **09 · Hackathons & Jury Demos** | 3 | 21 | Scoping, jury criteria, demo checklists, submission sprints |
 
 ---
 
 ## 🚀 Quick Start
 
-**Prerequisites:** An `agentskills.io`-compatible agent, Python 3.10+ (stdlib only), and Node.js (`npx`) for installing third-party global skills.
+**Prerequisites:** An `agentskills.io`-compatible agent, Python 3.10+ (stdlib only), Git, and Node.js (`npx`) for third-party installs.
 
 ```sh
 # Install only project-skill-curator
 npx skills add jonathan-is-working/agent-skills --skill project-skill-curator
 
-# Or bootstrap the entire global stack (authored + third-party)
+# Or install the SHA-verified global stack
 git clone https://github.com/jonathan-is-working/agent-skills.git
 cd agent-skills
 bash scripts/install_global.sh --dry-run
-bash scripts/install_global.sh
+bash scripts/install_global.sh            # all 28 (or --only own for the 11 authored skills)
 ```
 
 ---
@@ -84,7 +99,7 @@ bash scripts/install_global.sh
 
 | Command | Description |
 | :--- | :--- |
-| `bash scripts/install_global.sh [--dry-run] [--only own\|third-party]` | Install the full global skill stack from `global-skills.tsv` |
+| `bash scripts/install_global.sh [--dry-run] [--only own\|third-party] [--allow-unpinned]` | Install the SHA-pinned global stack from `global-skills.tsv` |
 | `python3 skills/project-skill-curator/scripts/vault.py search --query "<terms>"` | Search the local audited skill vault |
 | `python3 skills/project-skill-curator/scripts/vault.py install --plan plan.json --dry-run` | Validate a selection plan without copying |
 | `python3 skills/project-skill-curator/scripts/vault.py install --plan plan.json --apply` | Copy justified skills with provenance |
@@ -101,7 +116,7 @@ Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for
 
 ## 📜 License
 
-Authored skills and scripts are dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option (except `anti-ai-slop`, MIT). Third-party skills referenced in `global-skills.tsv` remain under their respective upstream licenses.
+Authored skills and scripts are dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option (except `anti-ai-slop`, MIT). Third-party skills referenced in `global-skills.tsv` and `starter-repos.tsv` remain under their respective upstream licenses.
 
 <div align="center">
   <sub>Zero bloat. Evidence-backed skills only.</sub>
