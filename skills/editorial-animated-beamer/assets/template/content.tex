@@ -1,0 +1,102 @@
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\section{Question}
+\begin{frame}{A question before measuring}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.57\textwidth}
+      \Large\bfseries
+      Does extra upfront preparation reduce total processing time?
+    \end{column}
+    \begin{column}{.36\textwidth}
+      Compare both methods on identical inputs.
+      \medskip
+
+      Measure end-to-end cost, then verify output quality.
+    \end{column}
+  \end{columns}
+  \vspace{9mm}
+  {\small\color{EdMuted}All numbers in this starter deck are fictional.}
+\end{frame}
+
+\section{Method}
+\begin{frame}{Three stages for a traceable decision}
+  \centering
+  % Fixed bounding box prevents layout drift across overlay clicks.
+  \begin{tikzpicture}
+    \path[use as bounding box] (-.2,-1.7) rectangle (12.2,1.3);
+    \begin{pgfinterruptboundingbox}
+    \node[ednode] (input) at (1.7,.3) {Prepare inputs};
+    \uncover<2->{%
+      \node[ednode] (measure) at (6,.3) {Repeat runs};
+      \draw[edarrow] (input.east) -- (measure.west);
+    }
+    \uncover<3->{%
+      \node[ednode] (decision) at (10.3,.3) {Compare \& decide};
+      \draw[edarrow] (measure.east) -- (decision.west);
+    }
+    % Mutually exclusive states: handout retains only the final state.
+    \only<1|handout:0>{\node[anchor=west,text=EdAmber] at (.2,-1.1) {Initial state\quad Protocol to define};}
+    \only<2|handout:0>{\node[anchor=west,text=EdViolet] at (.2,-1.1) {Measuring\quad Keep parameters fixed};}
+    \only<3|handout:1>{\node[anchor=west,text=EdGreen] at (.2,-1.1) {Documented decision\quad Tie choice to observations};}
+    \end{pgfinterruptboundingbox}
+  \end{tikzpicture}\par
+  \begin{overlayarea}{\textwidth}{12mm}
+    \only<1|handout:0>{Define inputs, configuration, and the quality criterion.}
+    \only<2|handout:0>{Repeat runs under comparable conditions.}
+    \only<3|handout:1>{Record the result, spread, and scope limits.}
+  \end{overlayarea}
+\end{frame}
+
+\section{Results}
+\begin{frame}{Read every gain alongside its conditions}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.58\textwidth}
+      \centering
+      \begin{tikzpicture}[x=.055cm,y=.8cm]
+        \path[use as bounding box] (-7,-1) rectangle (86,3.2);
+        \begin{pgfinterruptboundingbox}
+        \draw[EdRule] (0,0) -- (80,0);
+        \foreach \x in {0,20,40,60,80}{
+          \draw[EdRule] (\x,0) -- (\x,-.12);
+          \node[below,text=EdMuted,font=\scriptsize] at (\x,-.12) {\x};
+        }
+        \fill[EdMuted] (0,1.8) rectangle (68,2.25);
+        \node[left] at (0,2.02) {A};
+        \node[right,font=\small] at (68,2.02) {68};
+        \uncover<2->{%
+          \fill[EdViolet] (0,.8) rectangle (42,1.25);
+          \node[left] at (0,1.02) {B};
+          \node[right,font=\small] at (42,1.02) {42};
+        }
+        \node[text=EdMuted,font=\scriptsize] at (40,-.85) {Median duration (ms)};
+        \end{pgfinterruptboundingbox}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.36\textwidth}
+      \begin{overlayarea}{\linewidth}{28mm}
+        \only<1|handout:0>{\textbf{Baseline A}\par\medskip The first measurement sets the comparison scale.}
+        \only<2|handout:1>{\textbf{Takeaway}\par\medskip B cuts latency by 26 ms on this input. Verify the gain across larger sizes.}
+      \end{overlayarea}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  {\small\color{EdMuted}Fictional data, five runs per method.}
+\end{frame}
+
+% Keep dark-canvas overrides scoped to this single closing frame.
+\begingroup
+\setbeamercolor{normal text}{fg=white,bg=EdCharcoal}
+\setbeamercolor{background canvas}{bg=EdCharcoal}
+\begin{frame}[plain]
+  \color{white}
+  {\small\color{EdLight}Conclusion\par}
+  \vspace{6mm}
+  {\LARGE\bfseries Tie every decision\par to measured conditions.\par}
+  \vspace{8mm}
+  {\color{EdViolet}\rule{16mm}{1.5mm}\par}
+  \vspace{5mm}
+  Extend evaluation across input sizes and document failure cases.
+\end{frame}
+\endgroup
