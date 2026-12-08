@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Skill Curator"
+  short_description: "Selects only the skills genuinely needed for the current project"
+  default_prompt: "Use $project-skill-curator to inspect this project and copy only the vault skills that add concrete value."

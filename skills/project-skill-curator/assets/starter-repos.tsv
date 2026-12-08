@@ -1,0 +1,54 @@
+category	repository	priority	type	description
+00 · Meta-skills and orchestration	JuliusBrussee/skills	A	skills	Caveman, Grill Me, Deslopify, Context Canary, Last 20%, Interface Kit.
+00 · Meta-skills and orchestration	obra/superpowers	A	skills	Planning, TDD, systematic debugging, verification, subagents.
+00 · Meta-skills and orchestration	mattpocock/skills	A	skills	Idea stress-testing, architecture, PRDs, code reviews, tickets.
+00 · Meta-skills and orchestration	anthropics/skills	A	skills	Skill Creator and official general-purpose skills.
+00 · Meta-skills and orchestration	addyosmani/agent-skills	A	skills	Full development lifecycle from specs to shipping.
+00 · Meta-skills and orchestration	garrytan/gstack	B	workflow/tools	Alternative CEO->design->build->QA->ship workflow; avoid stacking with primary router.
+00 · Meta-skills and orchestration	vercel-labs/skills	B	tool/skills	Agent Skills CLI and discovery; not a build workflow.
+00 · Meta-skills and orchestration	muratcankoylan/Agent-Skills-for-Context-Engineering	B	skills	Context engineering, tool design, multi-agent, evals, and harnesses.
+00 · Meta-skills and orchestration	NVIDIA/SkillSpector	A	security tool	Static scanner for skills prior to activation; not a standalone safety guarantee.
+01 · Founder, strategy, and product management	phuryn/pm-skills	A	skills/plugins	Discovery, assumptions, PRDs, experiments, product strategy.
+01 · Founder, strategy, and product management	phuryn/product-engineering	A	skills/plugins	Ship-check, intended-vs-implemented, review, release gates.
+01 · Founder, strategy, and product management	RefoundAI/lenny-skills	B	skills	Product frameworks, zero-to-one, launch, and PMF.
+01 · Founder, strategy, and product management	Jakeschincariol/founder-skill	A	skills	Competition, pricing, offer design, CFO, launch, brand.
+01 · Founder, strategy, and product management	agentdynarq/founder-skills	A	skills	Customer discovery, MVP scoping, pitch deck, outreach, fundraising.
+01 · Founder, strategy, and product management	shawnpang/startup-founder-skills	B	skills	Startup functions: sales, legal, operations, hiring, support.
+02 · UX/UI and anti-slop	pbakaus/impeccable	A	skills	Visual direction, critique, layout, typography, harden, polish, onboarding.
+02 · UX/UI and anti-slop	heydamir/unslop	A	skills	De-slop an existing UI with explicit direction and visual passes.
+02 · UX/UI and anti-slop	emilkowalski/skills	A	skills	Micro-interactions, motion, mobile polish, edge cases, prototypes.
+02 · UX/UI and anti-slop	nextlevelbuilder/ui-ux-pro-max-skill	B	skills/tools	Palettes, design systems, styles, and multi-platform UI patterns.
+02 · UX/UI and anti-slop	Leonxlnx/taste-skill	B	skills	Creative direction, anti-repetition, visual control.
+02 · UX/UI and anti-slop	juliobsz/skills	B	skills	Awwwards/jury-style creative interface design and critique.
+03 · Web, browser testing, and quality	vercel-labs/agent-skills	A	skills	React and Next.js best practices, composition, and deployment.
+03 · Web, browser testing, and quality	vercel-labs/agent-browser	A	CLI/tools	Browser automation and real user-journey verification.
+03 · Web, browser testing, and quality	addyosmani/web-quality-skills	A	skills	Lighthouse, Core Web Vitals, accessibility, and SEO.
+04 · Backend, security, auth, and monitoring	supabase/agent-skills	A	skills	Postgres schema, RLS, auth, migrations, and Supabase performance.
+04 · Backend, security, auth, and monitoring	stripe/ai	B	skills in repo	Skills and references for Stripe payments and subscriptions.
+04 · Backend, security, auth, and monitoring	better-auth/skills	B	skills	Better Auth conventions for sessions and authentication.
+04 · Backend, security, auth, and monitoring	cloudflare/security-audit-skill	A	skill	Security audit workflow with findings validation.
+04 · Backend, security, auth, and monitoring	getsentry/sentry-for-ai	B	plugin source	Instrumentation, production errors, and monitoring; install built plugin per README.
+05 · Mobile iOS/Android	expo/skills	A	plugins/skills	Expo Router, EAS, builds, debugging, and distribution.
+05 · Mobile iOS/Android	callstackincubator/agent-skills	A	skills/plugins	React Native performance, device automation, dogfooding, and tests.
+05 · Mobile iOS/Android	AvdLee/SwiftUI-Agent-Skill	B	skills/plugin	SwiftUI patterns, native Apple APIs, performance, and accessibility.
+05 · Mobile iOS/Android	CharlesWiltgen/Axiom	C	plugins/tools	Native Apple testing, performance, architecture, and audits.
+06 · Desktop macOS / cross-platform	daveebbelaar/bama	B	skills	Building and verifying native macOS apps and Apple workflows.
+06 · Desktop macOS / cross-platform	fxckcode/tauri-skills	B	skills	Tauri v2: Rust, IPC, permissions, testing, and releases.
+06 · Desktop macOS / cross-platform	sdrth/electron-skills	B	skills + docs	Electron: secure IPC, packaging, auto-updates, architecture.
+07 · Video, Remotion, and motion design	remotion-dev/skills	A	official skills	Remotion foundation: create, markup, studio, render, captions, docs.
+07 · Video, Remotion, and motion design	Vincentwei1021/video-shotcraft	A	skill + project	Cinematic product promo: shots, audio, transitions, Workbench.
+07 · Video, Remotion, and motion design	Vincentwei1021/video-talkcraft	A	skill + project	Narrated explainers, word-level sync, and visual QA.
+07 · Video, Remotion, and motion design	haidrrrry/claude-remotion-skill	A	skill + examples	2D motion design, titles, captions, sound design, frame review.
+07 · Video, Remotion, and motion design	Liamrjohnston/remotion-motion-graphics-skill	B	skills	Kinetic typography, terminal demos, diagrams, and camera moves.
+07 · Video, Remotion, and motion design	sub-level/marketing-videos	B	skills + pipeline	Marketing films with Remotion and optional paid AI video clips.
+07 · Video, Remotion, and motion design	jerelvelarde/demo-skills	A	skills + starter	Launch videos, UI mockup demos, product proof, editable export.
+07 · Video, Remotion, and motion design	AbubakrChan/product-launch-motion	B	skill	Website URL to launch video via HTML, Playwright, and FFmpeg.
+07 · Video, Remotion, and motion design	Rieranthony/product-film-skill	A	Claude Code skill	Product videos grounded in real UI, design tokens, audio, and logo.
+07 · Video, Remotion, and motion design	lubomier/explainer-video-skill	C	skill + starter	Character/SVG explainer videos, narration, and reproducible edits.
+07 · Video, Remotion, and motion design	rruk89/claude-code-video-toolkit	B	guide/resources	Curated toolkit for Remotion, Manim, capture, FFmpeg, and post-production.
+07 · Video, Remotion, and motion design	VisualxIntelligence/motion-tools-and-skills	C	reference collection	GSAP, Three.js, HyperFrames, Blender, and video patterns; mixed licenses.
+07 · Video, Remotion, and motion design	frankxai/awesome-motion-design-agent-skills	B	skills + index	Motion director, Remotion video agent, and animation audit.
+08 · Marketing, acquisition, and monetization	coreyhaines31/marketingskills	A	skills	Copy, SEO, CRO, ads, pricing, landing pages, ASO, video, analytics.
+09 · Hackathons and jury demos	challengepost/devpost-curriculum	B	plugin/skills	Onboard -> scope -> PRD -> spec -> checklist -> build -> iterate.
+09 · Hackathons and jury demos	ianktoo/hackathon-skill	C	skill	Hackathon operations: rules, team coordination, timing, submission.
+09 · Hackathons and jury demos	Bread04/hackAthon-gUide	C	resources/skills	Demo checklist, jury criteria, submission strategy; early-stage.
