@@ -1,6 +1,9 @@
 category	skill	source	scope	commit	description
 Curation & Discovery	project-skill-curator	jonathan-is-working/agent-skills	own	local	Evidence-gated skill curation from an audited local skill vault
 Curation & Discovery	find-skills	vercel-labs/skills	third-party	fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b	Discover and install Agent Skills from the open ecosystem
+Debugging & Verification	systematic-debugging	obra/superpowers	third-party	22f0b463e7a5e579904dd6211a520321035526f7	Root-cause debugging, test flake isolation, and defense-in-depth before patching
+Debugging & Verification	verification-before-completion	obra/superpowers	third-party	22f0b463e7a5e579904dd6211a520321035526f7	Requires running and reading real verification commands before claiming completion
+Security	security-audit	cloudflare/security-audit-skill	third-party	c1c8a8c1471069fb0e188eeaff69b8e8db6564a8	Application security review covering APIs, auth, SSRF, IPC, LLM/AI, and memory safety
 Publishing & Git	public-ready	jonathan-is-working/agent-skills	own	local	Repository audit, security scan, CI, README, and dual-licensing polish
 Publishing & Git	github-publish	jonathan-is-working/agent-skills	own	local	Strict PASS/BLOCK pre-publication Git and GitHub security gate
 Publishing & Git	git-commit	github/awesome-copilot	third-party	ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268	Conventional Commit analysis and intelligent staging
@@ -11,11 +14,13 @@ Slides & LaTeX	latex-report	jonathan-is-working/agent-skills	own	local	Technical
 Writing & Anti-Slop	rapport-fr	jonathan-is-working/agent-skills	own	local	French academic report audit/rewrite with blocking integrity script
 Writing & Anti-Slop	bon-francais	jonathan-is-working/agent-skills	own	local	Idiomatic French proofreading preserving author voice and LaTeX markup
 Writing & Anti-Slop	anti-ai-slop	jonathan-is-working/agent-skills	own	local	French prose de-sloppification preserving voice and facts
+Writing & Anti-Slop	deslopify	JuliusBrussee/skills	third-party	eb6acabd06c3e532944ed14c9733167d78921c1d	English prose de-sloppification pass removing statistical AI writing fingerprints
 Writing & Anti-Slop	no-ai-slop	jonathan-is-working/agent-skills	own	local	Strips vague marketing filler and decorative copy from product UIs
 UI & Frontend	frontend-design	anthropics/skills	third-party	c82f95bc9d46711013adb11f692bcd915f559ce0	Distinctive, intentional visual direction for web interfaces
 UI & Frontend	vercel-react-best-practices	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	React and Next.js performance optimization guidelines
 UI & Frontend	web-design-guidelines	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	Web interface, UX, and accessibility guidelines audit
 UI & Frontend	agent-browser	vercel-labs/agent-browser	third-party	5e837c34b155d745e8d21b3e16726b53feded2b9	Browser automation CLI for web testing and QA (use isolated profiles)
+UI & Frontend	last-20-percent	JuliusBrussee/skills	third-party	eb6acabd06c3e532944ed14c9733167d78921c1d	Finds and finishes the last 20% experiential polish layer (empty states, first-run UX)
 Architecture & Review	grill-me	mattpocock/skills	third-party	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	Relentless interactive design interview to resolve open branches
 Architecture & Review	zoom-out	mattpocock/skills	third-party	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	Step back from local details to review architecture and goals
 Architecture & Review	improve	shadcn/improve	third-party	cac56e1ebd3c279aa9153616cfeac7b174ab90f9	Read-only senior codebase audit producing prioritized handoff plans

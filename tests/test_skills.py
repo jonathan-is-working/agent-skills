@@ -242,7 +242,7 @@ class TestGlobalSkillsManifest(unittest.TestCase):
         self.assertTrue(manifest.is_file())
         with manifest.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(rows), 33)
         own_skills = {r["skill"] for r in rows if r["scope"] == "own"}
         repo_skills = {p.name for p in (REPO_ROOT / "skills").iterdir() if p.is_dir()}
         self.assertEqual(own_skills, repo_skills)
@@ -261,6 +261,9 @@ class TestGlobalSkillsManifest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("jonathan-is-working/agent-skills", proc.stdout)
         self.assertIn("verify JuliusBrussee/caveman@", proc.stdout)
+        self.assertIn("verify obra/superpowers@", proc.stdout)
+        self.assertIn("verify cloudflare/security-audit-skill@", proc.stdout)
+        self.assertIn("verify JuliusBrussee/skills@", proc.stdout)
         self.assertIn("verify gvsrusa/teardown@", proc.stdout)
 
     def test_installer_rejects_unpinned_third_party_manifest(self) -> None:
