@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills against Agent Skills spec
+        run: python3 scripts/validate_skills.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check Python and Bash syntax
+        run: |
+          python3 -m py_compile scripts/validate_skills.py tests/test_skills.py \
+            skills/project-skill-curator/scripts/*.py \
+            skills/rapport-fr/scripts/check_integrity.py
+          bash -n skills/project-skill-curator/scripts/sync_vault.sh
+
+  latex-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live packages and Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk poppler-utils \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended lmodern
+      - name: Verify editorial Beamer starter compiles cleanly
+        run: |
+          tmp="$(mktemp -d)"
+          cp -r skills/editorial-animated-beamer/assets/template/. "$tmp/"
+          make -C "$tmp" check
+          rm -rf "$tmp"
