@@ -3,16 +3,16 @@
 # 🧩 agent-skills
 
 **Personal Agent Skills collection, SHA-pinned global workflow stack, and audited local skill vault.**
-_28 global skills (11 authored + 17 pinned third-party) + 1,013 indexed vault skills across 53 repositories — built for Claude Code, Codex, and Antigravity._
+_33 global skills (11 authored + 22 pinned third-party) + 1,013 indexed vault skills across 53 repositories — built for Claude Code, Codex, and Antigravity._
 
 [![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/agent-skills/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/agent-skills/actions/workflows/ci.yml)
-[![Global Skills](https://img.shields.io/badge/Global_Skills-28-6548F5?style=for-the-badge)](#-global-skills-stack-28)
+[![Global Skills](https://img.shields.io/badge/Global_Skills-33-6548F5?style=for-the-badge)](#-global-skills-stack-33)
 [![Vault Skills](https://img.shields.io/badge/Vault_Skills-1%2C013-0F766E?style=for-the-badge)](#-local-skill-vault-1013-skills-across-53-repos)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
 
 <p align="center">
   <a href="#-project-skill-curator">Skill Curator</a> •
-  <a href="#-global-skills-stack-28">Global Stack</a> •
+  <a href="#-global-skills-stack-33">Global Stack</a> •
   <a href="#-local-skill-vault-1013-skills-across-53-repos">Vault Categories</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#%EF%B8%8F-commands">Commands</a> •
@@ -42,17 +42,19 @@ Installing hundreds of skills globally bloats context windows, triggers conflict
 
 ---
 
-## 🌍 Global Skills Stack (28)
+## 🌍 Global Skills Stack (33)
 
 Tracked in [`global-skills.tsv`](global-skills.tsv) with **40-char upstream commit SHA pinning** for every third-party repo (`scripts/install_global.sh` fails closed on upstream drift unless `--allow-unpinned` is passed).
 
 | Category | Count | Skills | Sources |
 | :--- | :---: | :--- | :--- |
 | **Curation & Discovery** | 2 | `project-skill-curator`, `find-skills` | `own`, [`vercel-labs/skills`](https://github.com/vercel-labs/skills) |
+| **Debugging & Verification** | 2 | `systematic-debugging`, `verification-before-completion` | [`obra/superpowers`](https://github.com/obra/superpowers) |
+| **Security** | 1 | `security-audit` | [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) |
 | **Publishing & Git** | 3 | `public-ready`, `github-publish`, `git-commit` | `own`, [`github/awesome-copilot`](https://github.com/github/awesome-copilot) |
 | **Slides & LaTeX** | 4 | `editorial-animated-beamer`, `slide-design`, `beamer-presentation`, `latex-report` | `own` |
-| **Writing & Anti-Slop** | 4 | `rapport-fr`, `bon-francais`, `anti-ai-slop`, `no-ai-slop` | `own` |
-| **UI & Frontend** | 4 | `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines`, `agent-browser` _(isolated profiles)_ | [`anthropics/skills`](https://github.com/anthropics/skills), [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) |
+| **Writing & Anti-Slop** | 5 | `rapport-fr`, `bon-francais`, `anti-ai-slop`, `deslopify`, `no-ai-slop` | `own`, [`JuliusBrussee/skills`](https://github.com/JuliusBrussee/skills) |
+| **UI & Frontend** | 5 | `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines`, `agent-browser` _(isolated profiles)_, `last-20-percent` | [`anthropics/skills`](https://github.com/anthropics/skills), [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser), [`JuliusBrussee/skills`](https://github.com/JuliusBrussee/skills) |
 | **Architecture & Review** | 4 | `grill-me`, `zoom-out`, `improve`, `understand-anything-knowledge-graph` | [`mattpocock/skills`](https://github.com/mattpocock/skills), [`shadcn/improve`](https://github.com/shadcn/improve), [`aradotso/trending-skills`](https://github.com/aradotso/trending-skills) |
 | **Token Efficiency** | 6 | `caveman`, `caveman-commit`, `caveman-compress`, `caveman-help`, `caveman-review`, `compress` | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) |
 | **Visual Explainers** | 1 | `teardown` | [`gvsrusa/teardown`](https://github.com/gvsrusa/teardown) |
@@ -90,7 +92,7 @@ npx skills add jonathan-is-working/agent-skills --skill project-skill-curator
 git clone https://github.com/jonathan-is-working/agent-skills.git
 cd agent-skills
 bash scripts/install_global.sh --dry-run
-bash scripts/install_global.sh            # all 28 (or --only own for the 11 authored skills)
+bash scripts/install_global.sh            # all 33 (or --only own for the 11 authored skills)
 ```
 
 ---
