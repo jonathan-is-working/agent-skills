@@ -15,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATOR = REPO_ROOT / "scripts" / "validate_skills.py"
 VAULT_SCRIPT = REPO_ROOT / "skills" / "project-skill-curator" / "scripts" / "vault.py"
 INTEGRITY_SCRIPT = REPO_ROOT / "skills" / "rapport-fr" / "scripts" / "check_integrity.py"
+DESIGN_MD_SCRIPT = REPO_ROOT / "skills" / "design-md" / "scripts" / "design_md.py"
 
 
 def run_py(script: Path, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
@@ -242,7 +243,7 @@ class TestGlobalSkillsManifest(unittest.TestCase):
         self.assertTrue(manifest.is_file())
         with manifest.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 34)
         own_skills = {r["skill"] for r in rows if r["scope"] == "own"}
         repo_skills = {p.name for p in (REPO_ROOT / "skills").iterdir() if p.is_dir()}
         self.assertEqual(own_skills, repo_skills)
@@ -282,6 +283,54 @@ class TestGlobalSkillsManifest(unittest.TestCase):
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("40-char commit SHA", proc.stderr)
+
+
+class TestDesignMdSkill(unittest.TestCase):
+    def test_catalog_matches_vendored_design_files(self) -> None:
+        skill_root = REPO_ROOT / "skills" / "design-md"
+        catalog = skill_root / "assets" / "catalog.tsv"
+        self.assertTrue(catalog.is_file())
+        with catalog.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertEqual(len(rows), 134)
+        catalog_slugs = {r["slug"] for r in rows}
+        disk_slugs = {p.parent.name for p in (skill_root / "assets" / "design-md").glob("*/DESIGN.md")}
+        self.assertEqual(catalog_slugs, disk_slugs)
+        for row in rows:
+            self.assertTrue((skill_root / row["path"]).is_file(), row["path"])
+
+    def test_list_search_show_apply_and_guards(self) -> None:
+        res_list = run_py(DESIGN_MD_SCRIPT, "list", "--categories", "--json")
+        self.assertEqual(res_list.returncode, 0, res_list.stderr)
+        cats = json.loads(res_list.stdout)
+        self.assertEqual(sum(cats.values()), 134)
+
+        res_search = run_py(DESIGN_MD_SCRIPT, "search", "--query", "anthropic ivory", "--json")
+        self.assertEqual(res_search.returncode, 0, res_search.stderr)
+        payload = json.loads(res_search.stdout)
+        self.assertGreaterEqual(payload["total"], 1)
+        self.assertEqual(payload["results"][0]["slug"], "anthropic")
+
+        res_show = run_py(DESIGN_MD_SCRIPT, "show", "anthropic", "--summary", "--lines", "10")
+        self.assertEqual(res_show.returncode, 0, res_show.stderr)
+        self.assertIn("Anthropic", res_show.stdout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "DESIGN.md"
+            res_apply = run_py(DESIGN_MD_SCRIPT, "apply", "anthropic", "--dest", str(dest))
+            self.assertEqual(res_apply.returncode, 0, res_apply.stderr)
+            self.assertTrue(dest.is_file())
+            self.assertIn("analyzedBy: getdesign.md", dest.read_text(encoding="utf-8"))
+
+            # Refuses overwrite without --force
+            res_dup = run_py(DESIGN_MD_SCRIPT, "apply", "cursor", "--dest", str(dest))
+            self.assertNotEqual(res_dup.returncode, 0)
+            self.assertIn("already exists", res_dup.stderr)
+
+            # Rejects path traversal
+            res_bad = run_py(DESIGN_MD_SCRIPT, "show", "../SKILL.md")
+            self.assertNotEqual(res_bad.returncode, 0)
+            self.assertIn("Invalid slug", res_bad.stderr)
 
 
 if __name__ == "__main__":

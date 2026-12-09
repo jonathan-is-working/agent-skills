@@ -16,6 +16,7 @@ Writing & Anti-Slop	bon-francais	jonathan-is-working/agent-skills	own	local	Idio
 Writing & Anti-Slop	anti-ai-slop	jonathan-is-working/agent-skills	own	local	French prose de-sloppification preserving voice and facts
 Writing & Anti-Slop	deslopify	JuliusBrussee/skills	third-party	eb6acabd06c3e532944ed14c9733167d78921c1d	English prose de-sloppification pass removing statistical AI writing fingerprints
 Writing & Anti-Slop	no-ai-slop	jonathan-is-working/agent-skills	own	local	Strips vague marketing filler and decorative copy from product UIs
+UI & Frontend	design-md	jonathan-is-working/agent-skills	own	local	Offline library and CLI for 134 curated brand DESIGN.md design system specs (VoltAgent/awesome-design-md)
 UI & Frontend	frontend-design	anthropics/skills	third-party	c82f95bc9d46711013adb11f692bcd915f559ce0	Distinctive, intentional visual direction for web interfaces
 UI & Frontend	vercel-react-best-practices	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	React and Next.js performance optimization guidelines
 UI & Frontend	web-design-guidelines	vercel-labs/agent-skills	third-party	5a37a6329fbad3666c3207392a6a7c0110e92efb	Web interface, UX, and accessibility guidelines audit
