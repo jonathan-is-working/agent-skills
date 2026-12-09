@@ -10,7 +10,7 @@ license: MIT OR Apache-2.0
 compatibility: Requires git and GitHub CLI (gh); optional gitleaks and git-filter-repo for history scanning and remediation.
 metadata:
   author: jonathan-is-working
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # GitHub Public-Ready Skill
@@ -25,10 +25,10 @@ A repository is **public-ready** when every criterion below is verified:
 
 1. **Zero Secret or Private Data Leaks**: No tokens, cookies, passwords, keystores, `.env` values, personal home paths (`/home/...`), private notes, or assistant/session files in the working tree **or** Git history.
 2. **Clean-Checkout Verification**: Lint, unit tests, and build pass from a **clean checkout** (tests must never depend on gitignored generated build artifacts). CI (`.github/workflows/ci.yml`) is green after push.
-3. **Sharp, Scannable README (~100–160 lines)**: A reader understands what the project does, sees how it looks, and finds the commands in 15 seconds—**no architectural essays, no folder trees, no stale test counts, no redundant prose**.
+3. **Sharp, Scannable README (~100-160 lines)**: A reader understands what the project does, sees how it looks, and finds the commands in 15 seconds. No architectural essays, no folder trees, no stale test counts, no redundant prose, and **never use em dashes (`—`)** - always use standard hyphens (`-`).
 4. **Dual Licensing (MIT OR Apache-2.0)**: `LICENSE-MIT` and `LICENSE-APACHE` for independently owned software, plus third-party data/font/asset attributions when applicable. Preserve upstream/academic licenses on forks or constrained projects.
 5. **Practical `CONTRIBUTING.md`**: Holds local verification commands, architectural invariants/guidelines (kept *out* of the README), bug-reporting info, and the contribution license clause.
-6. **Curated GitHub Metadata & Safe Visibility**: Crisp English description ending with the core stack in parentheses (no trailing period), 8–12 lowercase hyphenated topics, and **keep visibility Private until the user explicitly approves going Public**.
+6. **Curated GitHub Metadata & Safe Visibility**: Crisp English product description focused purely on what the product does (**no technologies appended in parentheses**, no trailing period, no em dashes), 8-12 lowercase hyphenated topics, and **keep visibility Private until the user explicitly approves going Public**.
 
 ---
 
@@ -92,6 +92,7 @@ A repository is **public-ready** when every criterion below is verified:
    - Exact local verification commands (`lint`, `test`, `build`, optional E2E).
    - Core architectural invariants and coding rules (this is where technical constraints belong, *not* in the README).
    - Concise bug-reporting instructions.
+   - Never use em dashes (`—`); use `-`.
    - Closing clause:
      `By contributing, you agree that your contributions are licensed under the project's terms (MIT OR Apache-2.0).`
 3. **Verify CI (`.github/workflows/ci.yml`)**:
@@ -104,29 +105,36 @@ A repository is **public-ready** when every criterion below is verified:
 
 If the project has a visual surface (mobile/web app, TUI, generated PDF/report):
 
-1. Capture real, crisp screenshots (English UI matching an English README; realistic non-personal sample data; clean status bar—e.g. Android SystemUI demo mode `9:41` + 100% battery; both Light and Dark themes when supported).
+1. Capture real, crisp screenshots (English UI matching an English README; realistic non-personal sample data; clean status bar, e.g. Android SystemUI demo mode `9:41` + 100% battery; both Light and Dark themes when supported).
 2. Store lightweight PNGs in `assets/screenshots/` (or `assets/`), keeping total size lean (~< 1 MB).
-3. Inspect every captured image visually before committing—fix clipped labels, awkward crops, or empty states.
+3. Inspect every captured image visually before committing and fix clipped labels, awkward crops, or empty states.
 
 ---
 
 ### Phase 5: Sharp README Standard
 
-Keep `README.md` **concise (~100–160 lines)**, scannable, and strictly factual.
+Keep `README.md` **concise (~100-160 lines)**, scannable, and strictly factual.
+
+**Strict Style Rules:**
+- **No em dashes (`—`) anywhere** in README, docs, UI labels where inappropriate, or GitHub metadata. Always use a plain hyphen (`-`), colon (`:`), or clean sentence break.
+- **No AI marketing fluff or generic taglines**: Avoid hollow sign-offs like `"Built for fast, safe X"`, `"Crafted with care"`, or `"Seamless..."`. Every sentence must carry concrete, grounded meaning.
 
 **What to INCLUDE:**
 - **Centered header**: `# <EMOJI> <PROJECT_NAME>`, 1-line bold punchline, 1-line italic subtitle.
 - **`for-the-badge` shields**: live GitHub Actions CI status badge (`img.shields.io/github/actions/workflow/status/<OWNER>/<REPO>/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI`), core stack badges, `License-MIT%20%2F%20Apache--2.0`, and `PRs-welcome`.
-- **Compact centered nav bar**: 5–7 links max (`Preview • Features • Quick Start • Commands • Contributing • License`).
-- **`## 🖼️ Preview`** (right after the header when visual previews exist): centered grid/table (`width="240"` for mobile portrait screenshots, side-by-side for desktop/documents).
-- **`## ✨ Features`**: ultra-scannable — **4–5 bullets max**, each **one short line (~8–15 words)** in `- **2–4 word hook** — one clear user benefit` format (or a 3-row mode table + 3 bullets max, never both a big table and dense bullets). No multi-clause paragraphs, no parenthetical dumps, no listing individual slash commands/flags already in `Commands`, and no internal implementation jargon.
-- **`## 🚀 Quick Start`**: 1-line prerequisites + single copy-pasteable `git clone` / install / run block (plus 1–2 lines for signed builds/releases if relevant).
+- **Compact centered nav bar**: 5-7 links max (`Preview • Features • Quick Start • Commands • Contributing • License`).
+- **`## 🖼️ Preview`** (right after the header when visual previews exist): centered grid/table (`width="240"` for mobile portrait screenshots, side-by-side for desktop/documents). Use plain `-` in captions (e.g. `Desktop - Light theme`).
+- **`## ✨ Features`**: straight, plain-language, instantly readable - **4-5 bullets max**, each **one short line (~6-14 words)** in `- **2-3 word hook** - plain description of what the user can do` format (or a 3-row mode table + 3 bullets max, never both). Focus strictly on **user capabilities and outcomes**, NOT internal implementation mechanics (keep Shadow DOM, polling intervals, packaging internals, protocol details, and architecture out of Features; put those in `CONTRIBUTING.md` if needed).
+- **`## 🚀 Quick Start`**: 1-line prerequisites + single copy-pasteable `git clone` / install / run block (plus 1-2 lines for signed builds/releases if relevant).
 - **Optional usage snippet** (only if a core user workflow needs an example, e.g. JSON import format or CLI snippet).
 - **`## ⌨️ Commands`**: crisp `| Command | Description |` table of real verified commands.
 - **`## 🤝 Contributing`**: 1-line pointer to `CONTRIBUTING.md`.
-- **`## 📜 License`**: dual-license line (+ compact third-party data table if applicable) + centered `<sub>` footer.
+- **`## 📜 License`**: dual-license line (+ compact third-party data table if applicable) + optional sober, real, sharp `<sub>` closing note (factual and concrete, or omit if nothing meaningful to add - never generic marketing copy).
 
 **What to OMIT (to avoid README bloat):**
+- ❌ Em dashes (`—`).
+- ❌ Technical implementation jargon inside `Features`.
+- ❌ Generic/cheesy footer taglines (`Built for fast, safe...`, `Crafted with...`).
 - ❌ `Project Structure` ASCII directory trees.
 - ❌ `Validation` / hardcoded test counts (they go stale fast).
 - ❌ `Principles` / internal architecture deep-dives (put invariants in `CONTRIBUTING.md`).
@@ -170,9 +178,9 @@ _<ITALIC_SUBTITLE_HIGHLIGHTING_CORE_APPROACH>_
 
 ## ✨ Features
 
-- **<2–4 word hook>** — <One short sentence (~8–15 words), no parenthetical dumps>
-- **<2–4 word hook>** — <One short sentence focused on the user-facing benefit>
-- **<2–4 word hook>** — <Keep to 4–5 bullets max so the whole section scans in 5 seconds>
+- **<2-3 word hook>** - <Straight, plain-language user capability (~6-14 words)>
+- **<2-3 word hook>** - <What the user gets, never internal implementation jargon>
+- **<2-3 word hook>** - <4-5 bullets max so the whole section scans in 5 seconds>
 
 ---
 
@@ -207,7 +215,7 @@ Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for
 Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
 
 <div align="center">
-  <sub><Short authentic sign-off.></sub>
+  <sub><Optional sober, concrete 1-line closing note - never marketing fluff.></sub>
 </div>
 ```
 
@@ -219,15 +227,15 @@ Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your 
    - English, imperative lowercase subject, no trailing period, **never** add AI attribution or `Co-Authored-By` trailers.
    - Separate application changes from documentation/hygiene commits.
 2. **Configure GitHub Metadata** (`gh repo edit`):
-   - Description: crisp summary ending with core technologies in parentheses, **no trailing period**.
-   - Topics: 8–12 lowercase hyphenated tags covering domain + stack.
+   - **Description (About)**: crisp, plain-English description focused strictly on **what the product does**. **Do NOT append technologies/stack in parentheses**, no trailing period, no em dashes.
+   - **Topics**: 8-12 lowercase hyphenated tags covering domain + stack (the stack lives in Topics and README badges, not in the About text).
    ```sh
    gh repo edit <OWNER>/<REPO> \
-     --description "<Crisp summary (Core, Tech, Stack)>" \
+     --description "<Crisp product-focused description without tech stack>" \
      --add-topic "<topic1>" --add-topic "<topic2>"
    ```
 3. **Push & Verify CI**:
    - Push only intended branch (`git push origin main`).
    - Check actual GitHub Actions run (`gh run list` / `gh run watch`) and fix any clean-checkout CI failure before declaring ready.
 4. **Visibility Control**:
-   - **Leave the repository Private by default** and give the user the exact command (`gh repo edit <OWNER>/<REPO> --visibility public`) unless they explicitly instructed to switch visibility to Public immediately.
+   - **Leave the repository Private by default** and give the user the exact command (`gh repo edit <OWNER>/<REPO> --visibility public --accept-visibility-change-consequences`) unless they explicitly instructed to switch visibility to Public immediately.

@@ -3,7 +3,7 @@
 # 🧩 agent-skills
 
 **Personal Agent Skills collection, SHA-pinned global workflow stack, and audited local skill vault.**
-_33 global skills (11 authored + 22 pinned third-party) + 1,013 indexed vault skills across 53 repositories — built for Claude Code, Codex, and Antigravity._
+_33 global skills (11 authored + 22 pinned third-party) + 1,013 indexed vault skills across 53 repositories for Claude Code, Codex, and Antigravity._
 
 [![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/agent-skills/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/agent-skills/actions/workflows/ci.yml)
 [![Global Skills](https://img.shields.io/badge/Global_Skills-33-6548F5?style=for-the-badge)](#-global-skills-stack-33)
@@ -29,7 +29,7 @@ Installing hundreds of skills globally bloats context windows, triggers conflict
 
 ### Workflow
 
-1. **Build a local read-only vault** from [`starter-repos.tsv`](skills/project-skill-curator/assets/starter-repos.tsv) — shallow clones with `core.hooksPath=/dev/null` and zero script execution:
+1. **Build a local read-only vault** from [`starter-repos.tsv`](skills/project-skill-curator/assets/starter-repos.tsv) - shallow clones with `core.hooksPath=/dev/null` and zero script execution:
    ```sh
    export SKILL_VAULT_DIR="$HOME/.local/share/skill-vault"
    bash skills/project-skill-curator/scripts/sync_vault.sh skills/project-skill-curator/assets/starter-repos.tsv "$SKILL_VAULT_DIR"
@@ -121,5 +121,5 @@ Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for
 Authored skills and scripts are dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option (except `anti-ai-slop`, MIT). Third-party skills referenced in `global-skills.tsv` and `starter-repos.tsv` remain under their respective upstream licenses.
 
 <div align="center">
-  <sub>Zero bloat. Evidence-backed skills only.</sub>
+  <sub>Curated for Claude Code, Codex, and Antigravity.</sub>
 </div>
