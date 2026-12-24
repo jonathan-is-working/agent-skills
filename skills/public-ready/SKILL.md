@@ -55,8 +55,12 @@ A repository is **public-ready** when every criterion below is verified:
 
 1. **Scan working tree & full Git history** for secrets, personal data, and private paths:
    - Patterns: JWTs (`eyJ...`), bot tokens (`bot[0-9]+:`), API keys (`ghp_`, `github_pat_`, `AKIA`, `AIza`), private keys (`-----BEGIN`), cookies (`cf_clearance`, `datadome`), keystores (`storePassword`, `keyPassword`), hardcoded emails or `/home/<user>` paths, and private-repo mentions in docs (e.g. "Since this repo is private, add a token...").
+   - **Never print secret values** in the conversation, logs or reports: show only commit, file and line, and redact the rest.
    ```sh
-   git log -p | grep -E -i "(bot[0-9]{8,10}:|eyJ[a-zA-Z0-9_-]{20,}\.eyJ|cf_clearance=|datadome=|ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN|/home/)" | head -n 40
+   # secrets in the working tree and full history, values redacted
+   gitleaks git --redact --no-banner -v .
+   # personal paths and emails: list revision:path only, never the matching line
+   git grep -I -l -E "(/home/[a-z]|[a-z0-9._-]+@gmail\.com)" $(git rev-list --all) | sort -u | head -n 40
    ```
 2. **If secrets exist in past commits**:
    - **Never** rewrite history or force-push without explicit user authorization.
@@ -86,7 +90,7 @@ A repository is **public-ready** when every criterion below is verified:
 
 1. **Dual License (`MIT OR Apache-2.0`)**:
    - Skip relicensing on forks with incompatible copyleft licenses (e.g. GPLv3) or constrained academic repos.
-   - Otherwise ensure root `LICENSE-MIT` and `LICENSE-APACHE` exist (and remove redundant single `LICENSE` files).
+   - Otherwise propose root `LICENSE-MIT` and `LICENSE-APACHE`, and **ask before relicensing**: never replace or delete an existing `LICENSE` silently. If the repository already has another license, keep it unless the owner confirms the change.
    - Keep a compact attribution table in `README.md` if the repo bundles third-party datasets, dictionaries, or fonts.
 2. **Create `CONTRIBUTING.md`**:
    - Exact local verification commands (`lint`, `test`, `build`, optional E2E).
