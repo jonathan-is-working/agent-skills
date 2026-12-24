@@ -6,7 +6,7 @@ Debugging & Verification	verification-before-completion	obra/superpowers	third-p
 Security	security-audit	cloudflare/security-audit-skill	third-party	c1c8a8c1471069fb0e188eeaff69b8e8db6564a8	Application security review covering APIs, auth, SSRF, IPC, LLM/AI, and memory safety
 Publishing & Git	public-ready	jonathan-is-working/agent-skills	own	local	Repository audit, security scan, CI, README, and dual-licensing polish
 Publishing & Git	github-publish	jonathan-is-working/agent-skills	own	local	Strict PASS/BLOCK pre-publication Git and GitHub security gate
-Publishing & Git	git-commit	github/awesome-copilot	third-party	ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268	Conventional Commit analysis and intelligent staging
+Publishing & Git	git-commit	jonathan-is-working/agent-skills	own	local	Scoped Conventional Commits, atomic staging, no AI attribution
 Slides & LaTeX	editorial-animated-beamer	jonathan-is-working/agent-skills	own	local	Editorial 16:9 animated LaTeX Beamer starter with handout variant
 Slides & LaTeX	slide-design	jonathan-is-working/agent-skills	own	local	Format-agnostic assertion-evidence slide design and anti-slop QA
 Slides & LaTeX	beamer-presentation	jonathan-is-working/agent-skills	own	local	LaTeX Beamer themes, overlay stability, and PDF verification
@@ -27,7 +27,6 @@ Architecture & Review	zoom-out	mattpocock/skills	third-party	b2fb44151ea2afdfc7a
 Architecture & Review	improve	shadcn/improve	third-party	cac56e1ebd3c279aa9153616cfeac7b174ab90f9	Read-only senior codebase audit producing prioritized handoff plans
 Architecture & Review	understand-anything-knowledge-graph	aradotso/trending-skills	third-party	c61b1a456af4015e9a367e0245292281bb3c87d9	Turn a codebase into an interactive visual knowledge graph
 Token Efficiency	caveman	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Ultra-compressed token-efficient communication mode
-Token Efficiency	caveman-commit	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Ultra-compressed Conventional Commits message generator
 Token Efficiency	caveman-compress	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Compress memory files (AGENTS.md, CLAUDE.md) to save tokens
 Token Efficiency	caveman-help	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	Quick-reference card for caveman modes and commands
 Token Efficiency	caveman-review	JuliusBrussee/caveman	third-party	853c0af5835ffaf8d61018dd8876c61d1f5912af	One-line actionable code review comments

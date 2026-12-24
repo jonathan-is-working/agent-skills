@@ -243,7 +243,7 @@ class TestGlobalSkillsManifest(unittest.TestCase):
         self.assertTrue(manifest.is_file())
         with manifest.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertEqual(len(rows), 34)
+        self.assertEqual(len(rows), 33)
         own_skills = {r["skill"] for r in rows if r["scope"] == "own"}
         repo_skills = {p.name for p in (REPO_ROOT / "skills").iterdir() if p.is_dir()}
         self.assertEqual(own_skills, repo_skills)
