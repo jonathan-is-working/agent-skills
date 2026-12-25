@@ -28,8 +28,8 @@ Readers scan, and most leave early. Each step must be useful to someone who stop
 
 ## Section order
 
-1. **Name**, as a plain `# name`.
-2. **One sentence** saying what it is and what it does.
+1. **Name**, with one emoji that fits the project: `# 🎨 tempera`.
+2. **A short bold line** on why someone would want it, then up to three badges, then **one sentence** saying what it is and what it does.
 3. **Preview**: one real image, recording, or code example.
 4. **Links** that matter now: live site, download, docs. Skip a menu of the page's own sections; GitHub already builds an outline.
 5. **Why**, one or two sentences, only if the owner has a real reason or a difference from a known alternative.
@@ -100,9 +100,9 @@ Never write text addressed to agents that a human reader cannot see, such as ins
 - Let one strong, real image do the work. It goes above the fold and shows the result, not the settings.
 - Add a light and a dark version only when the image looks wrong on one of them.
 - Center the header only if there is a logo or a wide preview. Otherwise left-aligned text reads better.
-- Use zero to three badges, each showing live information that helps a decision: CI status, published version. A static badge naming a language or "PRs welcome" is decoration.
+- Use up to three small badges on one line, each answering a question before installing: do the tests pass, which version do I need, may I use it (license)? "PRs welcome" and a list of the stack are decoration.
 - Use headings, short paragraphs, and white space. Skip horizontal rules between every section.
-- Keep emoji out of headings and bullets. Use one only if it is part of the product's identity.
+- Put one emoji in the title, chosen for this project. Keep emoji out of section headings and bullets: the same rocket and scroll on every repository identify nothing.
 - If the project has a point of view, a sense of humor, or an odd origin, let the owner's own words show it.
 
 ## Remove the generic parts
@@ -142,7 +142,11 @@ Do not swap one tic for another. A README made only of short, clipped sentences 
 A starting point, not a form to fill. Delete what does not apply.
 
 ````markdown
-# <name>
+# <emoji> <name>
+
+**<Why someone would want it, in the owner's words if possible.>**
+
+<CI badge> <required version badge> <license badge>
 
 <name> is a <category> that <does what>.
 

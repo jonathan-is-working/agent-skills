@@ -27,7 +27,7 @@ Collected in December 2026. Studies of popularity are correlations: a good READM
 | :--- | :--- | :--- |
 | In 14,901 Java repositories, a name, usage, install steps, license, code snippets, and image links go with more stars. The most common structures belong to less popular projects. | [Liu, Noei and Lyons, 2022](https://enoei.github.io/papers/liu2022readme.pdf) | Core sections, no copied template |
 | In 5,000 repositories, the number of lists and how often the README is updated separate popular projects from others best. | [Wang, Wang and Chen, 2023](https://petertsehsun.github.io/papers/jss_2023_readme.pdf) | Keep it current; lists are fine |
-| In 294,941 npm packages, badges with live test or dependency status are mostly reliable signals. In popular packages the benefit seems to turn around 5 badges, and surveyed developers call many badges clutter. | [Trockman et al., 2018](https://www.cs.cmu.edu/~ckaestne/pdf/icse18badges.pdf) | Zero to three, live only (three is judgment) |
+| In 294,941 npm packages, badges with live test or dependency status are mostly reliable signals. In popular packages the benefit seems to turn around 5 badges, and surveyed developers call many badges clutter. | [Trockman et al., 2018](https://www.cs.cmu.edu/~ckaestne/pdf/icse18badges.pdf) | Up to three, each useful before installing (three is judgment) |
 | Experts describe "slop" with qualities such as low information density, poor relevance, repetition, and verbosity. Yes/no verdicts are partly subjective. | [Shaib et al., 2026](https://arxiv.org/abs/2509.19163) | Fix content before vocabulary |
 
 ## Community opinion
@@ -56,4 +56,4 @@ This is a hand-picked sample, not a study.
 
 ## Rules changed from version 1
 
-Version 1 required an emoji on each heading, a row of large badges with the stack, a centered menu, bullets shaped as `**2-3 word hook** - description`, and 100-160 lines. It produced the same page for every project, which is what readers now associate with unchecked generated text. Those requirements are gone.
+Version 1 required an emoji on each heading, a row of large badges with the stack, a centered menu, bullets shaped as `**2-3 word hook** - description`, and 100-160 lines. It produced the same page for every project, which is what readers now associate with unchecked generated text. Those requirements are gone. Since 2.1.0 the owner asks for one emoji in the title and one line of small badges, as identity and quick facts. That is a preference, not a finding.
