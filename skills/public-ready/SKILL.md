@@ -10,7 +10,7 @@ license: MIT OR Apache-2.0
 compatibility: Requires git and GitHub CLI (gh); Python 3.9+ for the README check; optional gitleaks and git-filter-repo for history scanning and remediation.
 metadata:
   author: jonathan-is-working
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # GitHub Public-Ready Skill
@@ -132,7 +132,7 @@ Read [references/readme-guide.md](references/readme-guide.md) before writing. It
    - Never run a step that publishes, pays, or deletes just to test it.
 7. **Test with a fresh reader.** Using only the README text, answer: What is it? Who is it for? What can it do? How do I install it? What do I type first, and what should I see? What does it not do? Rewrite whatever cannot be answered. Use a subagent without project context when the user allows subagents. If you answer yourself, you already know the project: report this step as a self-check, not as a test.
 
-House style, chosen by the owner: one emoji in the title that fits the project, none in section headings; one line of up to three small badges; no em dashes; `-`, `:`, or a new sentence instead. To polish a README, keep its voice and edit locally. To rewrite one, keep its facts and any phrase that is clearly the owner's, then apply this guide. House style applies in both cases.
+House style, chosen by the owner: one emoji in the title that fits the project, none in section headings; one line of up to three small badges; a centered header, from the title to the preview; no em dashes; `-`, `:`, or a new sentence instead. To polish a README, keep its voice and edit locally. To rewrite one, keep its facts and any phrase that is clearly the owner's, then apply this guide. House style applies in both cases.
 
 ---
 

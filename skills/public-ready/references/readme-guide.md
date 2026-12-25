@@ -99,7 +99,7 @@ Never write text addressed to agents that a human reader cannot see, such as ins
 
 - Let one strong, real image do the work. It goes above the fold and shows the result, not the settings.
 - Add a light and a dark version only when the image looks wrong on one of them.
-- Center the header only if there is a logo or a wide preview. Otherwise left-aligned text reads better.
+- Center the header, from the title to the preview, with `<div align="center">` and blank lines inside it. Everything after it stays left-aligned.
 - Use up to three small badges on one line, each answering a question before installing: do the tests pass, which version do I need, may I use it (license)? "PRs welcome" and a list of the stack are decoration.
 - Use headings, short paragraphs, and white space. Skip horizontal rules between every section.
 - Put one emoji in the title, chosen for this project. Keep emoji out of section headings and bullets: the same rocket and scroll on every repository identify nothing.
@@ -142,6 +142,8 @@ Do not swap one tic for another. A README made only of short, clipped sentences 
 A starting point, not a form to fill. Delete what does not apply.
 
 ````markdown
+<div align="center">
+
 # <emoji> <name>
 
 **<Why someone would want it, in the owner's words if possible.>**
@@ -151,6 +153,8 @@ A starting point, not a form to fill. Delete what does not apply.
 <name> is a <category> that <does what>.
 
 ![<what the image shows>](assets/<preview>.png)
+
+</div>
 
 [Live site](<url>) | [Documentation](<url>)
 
