@@ -10,7 +10,7 @@ license: MIT OR Apache-2.0
 compatibility: Requires git and GitHub CLI (gh); Python 3.9+ for the README check; optional gitleaks and git-filter-repo for history scanning and remediation.
 metadata:
   author: jonathan-is-working
-  version: "2.1.1"
+  version: "2.2.0"
 ---
 
 # GitHub Public-Ready Skill
@@ -106,7 +106,7 @@ For a README-only request, do Phases 4 and 5 and skip the rest: only points 3 an
 Skip this phase when the project has nothing to show. For a library, the preview is a short code example with its output.
 
 1. Capture the real product doing its main job, with realistic non-personal data. Never use a mockup or a generated illustration as the product image. An existing image may stay where it is if it shows the current product; if it shows only part of it, say which part.
-2. Choose the form that proves the main claim: one screenshot for a visual result, a short recording for motion or a workflow, a code block for text output.
+2. Choose the form that proves the main claim: one screenshot for a visual result, a short looping GIF of the real product when something changes on screen (about 5-10 steps, under 2 MB, readable at 800 px wide), a code block for text output.
 3. Store images in `assets/`, about 1 MB in total. If both themes exist, serve them with `<picture>` and `prefers-color-scheme`.
 4. If you cannot capture the interface, use a text example and tell the owner which picture is missing.
 5. Write alt text that says what the image shows. Never leave a command, requirement, or limit only inside an image.
@@ -120,17 +120,18 @@ Read [references/readme-guide.md](references/readme-guide.md) before writing. It
 
 1. **Collect facts first.** From the code, manifest, `--help` output, and tests, note: what it is, who it is for, the problem it solves, what it does today, requirements, install command, first useful command and its result, limits, and status. Mark what you could not verify.
 2. **Ask the owner for what the repository cannot tell**: why it exists, and what it does better or worse than the obvious alternative. If they do not answer, leave it out. Never invent a motivation, a benchmark, or a user. A difference that the repository already states may stay, if the code supports it.
-3. **Write in the reader's order**: name, one plain sentence, preview, features, install, use, limits, links. Drop any section with nothing specific to say.
-4. **Cut with the swap test.** Replace the project name with another project's. Delete or make specific every sentence that would still be true.
-5. **Run the check** and fix every error. Treat warnings as questions, not orders:
+3. **Find the pitch.** The README sells the project with true things. Write one tagline about what the reader gains, and pick the three or four abilities that would make someone try it. Each one is a strong short phrase followed by the concrete fact that proves it.
+4. **Write in the reader's order**: name, one plain sentence, preview, features, install, use, limits, links. Drop any section with nothing specific to say.
+5. **Cut with the swap test.** Replace the project name with another project's. Delete or make specific every sentence that would still be true.
+6. **Run the check** and fix every error. Treat warnings as questions, not orders:
    ```sh
    python3 <skill-dir>/scripts/check_readme.py README.md
    ```
-6. **Run the commands** from the README, in order, in a clean clone. A clone does not isolate anything: read each command first, and use a temporary `HOME` and install root (or a container) so nothing reaches the owner's real tools or settings.
+7. **Run the commands** from the README, in order, in a clean clone. A clone does not isolate anything: read each command first, and use a temporary `HOME` and install root (or a container) so nothing reaches the owner's real tools or settings.
    - Servers: use a free port, check that your own process answered, then stop only that process.
    - Interactive programs: start them in a pseudo-terminal, or list them as not run.
    - Never run a step that publishes, pays, or deletes just to test it.
-7. **Test with a fresh reader.** Using only the README text, answer: What is it? Who is it for? What can it do? How do I install it? What do I type first, and what should I see? What does it not do? Rewrite whatever cannot be answered. Use a subagent without project context when the user allows subagents. If you answer yourself, you already know the project: report this step as a self-check, not as a test.
+8. **Test with a fresh reader.** Using only the README text, answer: What is it? Who is it for? What can it do? How do I install it? What do I type first, and what should I see? What does it not do? Would you try it, and because of which line? Rewrite whatever cannot be answered. Use a subagent without project context when the user allows subagents. If you answer yourself, you already know the project: report this step as a self-check, not as a test.
 
 House style, chosen by the owner: one emoji in the title that fits the project, none in section headings; one line of up to three small badges; a centered header, from the title to the preview; no em dashes; `-`, `:`, or a new sentence instead. To polish a README, keep its voice and edit locally. To rewrite one, keep its facts and any phrase that is clearly the owner's, then apply this guide. House style applies in both cases.
 

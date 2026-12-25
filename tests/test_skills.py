@@ -375,6 +375,12 @@ class TestReadmeCheck(unittest.TestCase):
         self.assertIn("4 bullets share the shape", proc.stdout)
         self.assertEqual(self.check(slop, "--strict").returncode, 1)
 
+    def test_strong_phrases_pass_but_five_features_warn(self) -> None:
+        def features(count: int) -> str:
+            return self.GOOD.replace("## Install", "## Features\n\n" + "- **Find it fast.** Type a name.\n" * count + "\n## Install")
+        self.assertEqual(self.check(features(4), "--strict").returncode, 0)
+        self.assertIn("5 features", self.check(features(5)).stdout)
+
     def test_code_is_not_read_as_prose(self) -> None:
         proc = self.check(self.GOOD + "\n```sh\n# seamless [x](missing.md)\necho TBD\n```\n", "--strict")
         self.assertEqual(proc.returncode, 0, proc.stdout)

@@ -108,6 +108,11 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     if len(hooks) > 3 and len(hooks) > len(bullets) / 2:
         warnings.append(f"{len(hooks)} bullets share the shape '**label** - text': vary it or use a table")
 
+    for (number, level, title), end in zip(headings, [n for n, _, _ in headings[1:]] + [len(lines) + 1]):
+        items = [line for line in lines[number:end - 1] if re.match(r"^[-*+]\s+\S", line)]
+        if level > 1 and re.search(r"\bfeatures\b", title, re.I) and len(items) > 4:
+            warnings.append(f"{len(items)} features: keep the three or four that make someone try it")
+
     for number, line in enumerate(lines, 1):
         plain = re.sub(r"`[^`]*`|\]\([^)]*\)|<[^>]*>", " ", line)
         for word in FILLER.findall(plain):

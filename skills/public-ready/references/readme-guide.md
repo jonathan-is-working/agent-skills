@@ -58,15 +58,19 @@ Pattern: `<name> is a <category> that <does what> <for whom or where>.`
 
 ## Features
 
-- List what the user can do, not how it is built. A technical choice belongs here when the user sees its effect: say the effect first, then the technique. Three to six items; fewer is fine.
+- Three or four items, never more. Choose what would make someone try the project; the rest goes in the docs.
+- Shape: `**Strong phrase.** The concrete fact that proves it.` The phrase is short, active, and about the reader. The next sentence says what happens, with a key, a format, a number, or a name.
+- The phrase must fit this project. "Roll until it clicks." works for a theme generator with a roll key; "Fast and simple." works for everything, so it says nothing.
+- Never let the phrase promise more than the fact delivers. Bold phrases are welcome here; `**Two words** - description` labels are not.
+- List what the user can do, not how it is built. A technical choice belongs here when the user sees its effect: say the effect first, then the technique.
 - Put the useful word first: people read the start of each line.
 - Give the limit, number, format, or command that makes it checkable. Link a benchmark or drop the speed claim.
-- Vary the form with the content. Do not force every item into `**Two words** - description`. Use a short paragraph for one idea, a table for comparisons.
 
 | Before | After |
 | :--- | :--- |
-| **Smart Export** - Effortlessly export your themes | Exports one `.lua` file with no plugin to install |
-| **Privacy First** - Your data stays yours | Images are read in the browser and never uploaded |
+| **Smart Export** - Effortlessly export your themes | **Export once, use it everywhere.** One Lua file, no plugin to install. |
+| **Privacy First** - Your data stays yours | **Your pictures never leave your computer.** They are read in the browser, and there is no server. |
+| **AI Powered** - Intelligent task management | **Just write your day.** "Send the report by Monday" becomes a task with a deadline. |
 
 ## Install and use
 
@@ -97,7 +101,9 @@ Never write text addressed to agents that a human reader cannot see, such as ins
 
 ## Attractive without a template
 
-- Let one strong, real image do the work. It goes above the fold and shows the result, not the settings.
+- Energy comes from verbs, a real demo, and precise details, not from adjectives or exclamation marks.
+- Give key sections a heading with some life when it stays clear: `Your first theme, in one command`, `Now make it yours`. Keep `Features`, `Install`, and `License` as they are.
+- Let one strong, real image do the work. If the product moves, show it moving. It goes above the fold and shows the result, not the settings.
 - Add a light and a dark version only when the image looks wrong on one of them.
 - Center the header, from the title to the preview, with `<div align="center">` and blank lines inside it. Everything after it stays left-aligned.
 - Use up to three small badges on one line, each answering a question before installing: do the tests pass, which version do I need, may I use it (license)? "PRs welcome" and a list of the stack are decoration.
@@ -115,7 +121,7 @@ These are signs of text that nobody checked. They do not prove that a model wrot
 | `powerful`, `seamless`, `robust`, `blazing fast`, `comprehensive`, `effortless`, `cutting-edge` | State the behavior that made you want the word |
 | "It's not just X, it's Y" | Say Y |
 | Three adjectives or three clauses every time | Keep the one that is true and useful |
-| Bold label and dash on every bullet | Write sentences, or a table |
+| Two-word bold label and dash on every bullet | A strong phrase and the fact that proves it |
 | Same emoji, badge row, and menu as other repositories | Remove them |
 | Roadmap, acknowledgements, or FAQ with invented content | Remove the section |
 | Folder tree, architecture essay, test count | Move the design rules to `CONTRIBUTING.md`; drop trees and counts, which go stale |
@@ -162,7 +168,9 @@ A starting point, not a form to fill. Delete what does not apply.
 
 ## Features
 
-- <What the user can do, with the detail that makes it checkable>
+- **<Strong phrase about what the reader gets.>** <The concrete fact that proves it.>
+- **<...>** <...>
+- **<...>** <...>
 
 ## Install
 
