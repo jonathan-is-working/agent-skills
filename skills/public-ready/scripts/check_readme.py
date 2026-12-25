@@ -23,6 +23,7 @@ CONTRAST = re.compile(r"\b(?:not just|not only|more than just|isn't just|is not 
 PLACEHOLDER = re.compile(r"\b(?:lorem ipsum|TBD|FIXME|your-username|yourusername|your-repo)\b|\[(?:insert|add) [^\]]*\](?!\()|coming soon", re.I)
 INSTALL = re.compile(r"\b(?:install\w*|get(?:ting)? started|quick ?start|set ?up|download|build)\b", re.I)
 USE = re.compile(r"\b(?:us(?:e|age|ing)|examples?|quick ?start|get(?:ting)? started|commands?|how to|tutorial|run(?:ning)?)\b", re.I)
+FEATURES = re.compile(r"\b(?:features|fonctionnalités)\b", re.I)
 IMAGE = re.compile(r"!\[([^\]]*)\]\(\s*<?([^\s)>]+)")
 HTML_IMAGE = re.compile(r"<img\b[^>]*>", re.I)
 BADGE = re.compile(r"shields\.io|badge\.svg|badgen\.net|badge\.fury\.io|/badge/", re.I)
@@ -59,6 +60,42 @@ def split_code(text: str) -> tuple[str, list[tuple[int, str, str]]]:
     return "\n".join(prose), blocks
 
 
+def gif_seconds(data: bytes) -> tuple[int, float]:
+    """Return (frames, seconds) of a GIF by walking its blocks."""
+    position = 13 + (3 * 2 ** ((data[10] & 7) + 1) if data[10] & 0x80 else 0)
+    frames, hundredths = 0, 0
+    while position < len(data) and data[position] != 0x3B:
+        if data[position] == 0x21:
+            if data[position + 1] == 0xF9:
+                hundredths += int.from_bytes(data[position + 4:position + 6], "little")
+            position += 2
+        elif data[position] == 0x2C:
+            frames += 1
+            flags = data[position + 9]
+            position += 11 + (3 * 2 ** ((flags & 7) + 1) if flags & 0x80 else 0)
+        else:
+            break
+        while data[position]:
+            position += data[position] + 1
+        position += 1
+    return frames, hundredths / 100
+
+
+def check_image(name: str, file: Path) -> list[str]:
+    found: list[str] = []
+    size = file.stat().st_size
+    if size > 4_000_000:
+        found.append(f"{name}: {size / 1_000_000:.1f} MB is slow to load, aim under 2 MB")
+    if size < 100_000_000 and file.suffix.lower() == ".gif":
+        try:
+            frames, seconds = gif_seconds(file.read_bytes())
+        except IndexError:
+            return [*found, f"{name}: the GIF looks damaged"]
+        if frames > 1 and seconds > 20:
+            found.append(f"{name}: {seconds:.0f} s is long for a loop, show one short story or link a video")
+    return found
+
+
 def check(path: Path) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -91,6 +128,8 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     )
     if not shown and not any(USE.search(title) for title in titles):
         warnings.append("no heading about using it: can a reader find the first example?")
+    if len(text.splitlines()) > 100:
+        warnings.append(f"{len(text.splitlines())} lines: could the details move to docs/?")
     if not blocks:
         warnings.append("no code block: is there really nothing to run or copy?")
 
@@ -103,15 +142,17 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     if len(badges) > 3:
         warnings.append(f"{len(badges)} badges: keep those that show live, useful information")
 
-    bullets = [line for line in lines if re.match(r"^\s*[-*+]\s+\S", line)]
-    hooks = [line for line in bullets if re.match(r"^\s*[-*+]\s+(?:\S+\s+)?\*\*[^*]+\*\*\s*(?::|-|\u2013|\u2014)|^\s*[-*+]\s+(?:\S+\s+)?\*\*[^*]+:\*\*", line)]
-    if len(hooks) > 3 and len(hooks) > len(bullets) / 2:
-        warnings.append(f"{len(hooks)} bullets share the shape '**label** - text': vary it or use a table")
-
     for (number, level, title), end in zip(headings, [n for n, _, _ in headings[1:]] + [len(lines) + 1]):
         items = [line for line in lines[number:end - 1] if re.match(r"^[-*+]\s+\S", line)]
-        if level > 1 and re.search(r"\bfeatures\b", title, re.I) and len(items) > 4:
+        if level > 1 and FEATURES.search(title) and len(items) > 4:
             warnings.append(f"{len(items)} features: keep the three or four that make someone try it")
+        if level > 1 and FEATURES.search(title):
+            for item in items:
+                words = len(re.sub(r"[*`#]|\]\([^)]*\)", " ", item).split()) - 1
+                if words > 22:
+                    warnings.append(f"feature of {words} words: one short line sells better: {item[:50]}")
+                if len(re.findall(r"`[^`]+`", item)) > 1:
+                    warnings.append(f"feature with several code terms: say what the reader gets: {item[:50]}")
 
     for number, line in enumerate(lines, 1):
         plain = re.sub(r"`[^`]*`|\]\([^)]*\)|<[^>]*>", " ", line)
@@ -147,6 +188,8 @@ def check(path: Path) -> tuple[list[str], list[str]]:
         target = unquote(re.split(r"[#?]", raw, maxsplit=1)[0])
         if target and not (path.parent / target).exists():
             errors.append(f"broken local link: {raw}")
+        elif re.search(r"\.(?:png|gif|jpe?g|webp|svg)$", target, re.I) and (path.parent / target).is_file():
+            warnings.extend(check_image(raw, path.parent / target))
     return errors, warnings
 
 

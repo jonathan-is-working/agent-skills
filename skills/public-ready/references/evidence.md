@@ -38,7 +38,11 @@ Collected in December 2026. Studies of popularity are correlations: a good READM
 - Hacker News threads on [tiring generated READMEs](https://news.ycombinator.com/item?id=48003871) and on [Show HN](https://news.ycombinator.com/item?id=47045804) ask authors to describe the project in their own words.
 - [Wikipedia's signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) covers vocabulary, "not just X but Y", and groups of three. It warns that style alone is weak proof, and now lists em dashes as a historical sign. This skill avoids them as house style, not as proof of anything. The page is openly editable and held hidden joke advice when read, so never copy its lists blindly.
 
+- [Splunk's style guide](https://help.splunk.com/en/splunk-style-guide/images/gifs) notes that readers cannot pause a GIF and that motion is hard to describe in alt text, and prefers video over 20 seconds. Hence the short loop, a first frame that works alone, and the facts repeated in text.
+
 ## Judgment
+
+The preview guide (three candidate moments, six questions, about 12 seconds, 2 MB, 1 second per state) comes from making and comparing previews, not from a study. GitHub's [10 MB limit](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) is for attached images; a README should stay far below it.
 
 The swap test, the fresh reader test, the time table, the shapes per project type, and the 60-150 line range come from comparing good READMEs and from use. Change them when they give a worse README.
 
@@ -56,4 +60,6 @@ This is a hand-picked sample, not a study.
 
 ## Rules changed from version 1
 
-Version 1 required an emoji on each heading, a row of large badges with the stack, a centered menu, bullets shaped as `**2-3 word hook** - description`, and 100-160 lines. It produced the same page for every project, which is what readers now associate with unchecked generated text. Those requirements are gone. Since 2.1.0 the owner asks for one emoji in the title, one line of small badges and a centered header, as identity and quick facts. Since 2.2.0 the owner also asks for a README that sells: three or four features opening with a strong phrase, and a moving demo when there is one. These are preferences, not findings. The studies favor an objective tone, so every strong phrase is followed by a fact.
+Version 1 required an emoji on each heading, a row of large badges with the stack, a centered menu, bullets shaped as `**2-3 word hook** - description`, and 100-160 lines. It produced the same page for every project, which is what readers now associate with unchecked generated text. Those requirements are gone. Since 2.1.0 the owner asks for one emoji in the title, one line of small badges and a centered header, as identity and quick facts. Since 2.2.0 the owner also asks for a README that sells: three or four features opening with a strong phrase, and a moving demo when there is one. Since 3.0.0 the owner asks for the sharper, more commercial tone of version 1: a short storefront, one-line features without any technique, and the details in `docs/`. The page template of version 1 did not come back. These are preferences, not findings. The studies favor an objective tone, so the energy goes into the headline and hooks, and every line must stay true.
+
+The headline method (several drafts, "Now you can ...", and the three questions) is adapted from the `copywriting` skill of [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT, Corey Haines).

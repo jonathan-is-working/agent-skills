@@ -372,7 +372,6 @@ class TestReadmeCheck(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("emoji in 2 headings", proc.stdout)
         self.assertIn("'seamless'", proc.stdout)
-        self.assertIn("4 bullets share the shape", proc.stdout)
         self.assertEqual(self.check(slop, "--strict").returncode, 1)
 
     def test_strong_phrases_pass_but_five_features_warn(self) -> None:
@@ -380,6 +379,28 @@ class TestReadmeCheck(unittest.TestCase):
             return self.GOOD.replace("## Install", "## Features\n\n" + "- **Find it fast.** Type a name.\n" * count + "\n## Install")
         self.assertEqual(self.check(features(4), "--strict").returncode, 0)
         self.assertIn("5 features", self.check(features(5)).stdout)
+
+    def test_technical_features_and_long_pages_warn(self) -> None:
+        def feature(line: str) -> str:
+            return self.check(self.GOOD.replace("## Install", f"## Features\n\n{line}\n\n## Install", 1)).stdout
+        self.assertIn("0 warning(s)", feature("- **Find it fast** - type two letters and open the right file"))
+        self.assertIn("one short line", feature("- **Find it fast** - " + "word " * 25))
+        self.assertIn("several code terms", feature("- **Find it fast** - uses `mmap` and `simd`"))
+        self.assertIn("details move to docs", self.check(self.GOOD + "\ntext\n" * 60).stdout)
+
+    def test_long_or_damaged_animations_warn(self) -> None:
+        def gif(frames: int, hundredths: int) -> bytes:
+            frame = b"\x21\xf9\x04\x00" + hundredths.to_bytes(2, "little") + b"\x00\x00"
+            frame += b"\x2c" + bytes(4) + b"\x01\x00\x01\x00\x00" + b"\x02\x02\x44\x01\x00"
+            return b"GIF89a\x01\x00\x01\x00\x00\x00\x00" + frame * frames + b"\x3b"
+        text = self.GOOD.replace("## Install", "![demo of a search](demo.gif)\n\n## Install", 1)
+        for data, expected in ((gif(8, 100), "0 warning(s)"), (gif(30, 100), "30 s is long"), (gif(8, 100)[:40], "damaged")):
+            with tempfile.TemporaryDirectory() as folder:
+                Path(folder, "demo.gif").write_bytes(data)
+                Path(folder, "README.md").write_text(text, encoding="utf-8")
+                Path(folder, "CONTRIBUTING.md").write_text("# Contributing\n", encoding="utf-8")
+                result = run_py(README_SCRIPT, str(Path(folder, "README.md")))
+                self.assertIn(expected, result.stdout)
 
     def test_code_is_not_read_as_prose(self) -> None:
         proc = self.check(self.GOOD + "\n```sh\n# seamless [x](missing.md)\necho TBD\n```\n", "--strict")

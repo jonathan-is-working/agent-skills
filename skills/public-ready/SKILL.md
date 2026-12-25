@@ -3,27 +3,28 @@ name: public-ready
 description: >-
   Audits, sanitizes, and prepares a GitHub repository to go public: secret and
   history scan, clean-checkout verification, licensing, CONTRIBUTING.md, GitHub
-  metadata, and a README that a person or a coding agent understands in under a
-  minute, without generic AI-template filler. Use before open-sourcing or
-  publishing a repo, or to write, rewrite, or audit a project README.
+  metadata, and a short, sharp README that makes people want to try the project, with a
+  real screenshot or demo GIF and no technical overload or AI-template filler. Use before open-sourcing or
+  publishing a repo, to write, rewrite, or audit a project README, or to capture its
+  screenshot or demo GIF.
 license: MIT OR Apache-2.0
-compatibility: Requires git and GitHub CLI (gh); Python 3.9+ for the README check; optional gitleaks and git-filter-repo for history scanning and remediation.
+compatibility: Requires git and GitHub CLI (gh); Python 3.9+ for the scripts; ffmpeg for README animations; optional gitleaks and git-filter-repo for history scanning and remediation.
 metadata:
   author: jonathan-is-working
-  version: "2.2.0"
+  version: "3.0.0"
 ---
 
 # GitHub Public-Ready Skill
 
 Prepare a repository so a stranger can trust it, understand it, install it, and use it.
 
-For a README-only request, do Phases 4 and 5 and skip the rest: only points 3 and 4 below apply. You may add a file under `docs/`, or `CONTRIBUTING.md`, when it receives useful content removed from the README. Link only to files that exist.
+For a README-only request, do Phases 4 and 5 and skip the rest: only points 3 and 4 below apply. For a request about the picture only, do Phase 4 and check that the README still matches it. You may add a file under `docs/`, or `CONTRIBUTING.md`, when it receives useful content removed from the README. Link only to files that exist.
 
 ## Done means
 
 1. **No leaks**: no tokens, cookies, passwords, keystores, `.env` values, personal home paths (`/home/...`), private notes, or assistant session files in the working tree **or** Git history.
 2. **Clean checkout works**: lint, tests, and build pass from a fresh clone, and CI is green after the push.
-3. **README answers the reader**: what it is, what it does, how to install it, how to use it, using only facts checked against the repository.
+3. **README sells, then starts**: a stranger wants it within 15 seconds and runs it from one block. Everything in it is true and checked against the repository; the details live in `docs/`.
 4. **README commands were run**: every install and first-use command was executed in a clean clone, or is reported as not run.
 5. **Rights are clear**: license files, third-party attributions, and upstream licenses are correct.
 6. **Contributors have a page**: `CONTRIBUTING.md` holds checks, invariants, and architecture notes.
@@ -103,26 +104,30 @@ For a README-only request, do Phases 4 and 5 and skip the rest: only points 3 an
 
 ### Phase 4: Real Previews
 
-Skip this phase when the project has nothing to show. For a library, the preview is a short code example with its output.
+Read [references/preview-guide.md](references/preview-guide.md) before capturing or replacing an image. It explains how to find the right moment in a project you do not know, how to capture each kind of program, and how to judge the result. Skip this phase when the project has nothing to show; for a library, the preview is a short code example with its output.
 
-1. Capture the real product doing its main job, with realistic non-personal data. Never use a mockup or a generated illustration as the product image. An existing image may stay where it is if it shows the current product; if it shows only part of it, say which part.
-2. Choose the form that proves the main claim: one screenshot for a visual result, a short looping GIF of the real product when something changes on screen (about 5-10 steps, under 2 MB, readable at 800 px wide), a code block for text output.
-3. Store images in `assets/`, about 1 MB in total. If both themes exist, serve them with `<picture>` and `prefers-color-scheme`.
-4. If you cannot capture the interface, use a text example and tell the owner which picture is missing.
-5. Write alt text that says what the image shows. Never leave a command, requirement, or limit only inside an image.
-6. Open every image before committing. Retake clipped, empty, outdated, or unreadable ones.
+1. **Find the moment before the tool.** Use the product once for its main job, then write three candidate moments as `<before> -> <action> -> <visible result>`. Keep the one that proves the tagline. A home page, an empty state, or a settings panel is almost never it.
+2. **Choose the form that proves it**: a screenshot when one state says it all, a short looping GIF when the change is the point, a code block for text output.
+3. **Capture the real product, isolated**: temporary `HOME` and data, believable sample content, a headless browser, virtual display, emulator, or recorded terminal. Never the owner's desktop, account, or phone. Never a mockup or a generated illustration.
+4. **Build animations with the script**, under about 12 seconds and 2 MB, then check its contact sheet:
+   ```sh
+   python3 <skill-dir>/scripts/make_gif.py frames/*.png --out assets/demo.gif --sheet /tmp/sheet.png
+   ```
+5. **Take at least three candidates and look at them**, at README size, with the six questions of the guide. An existing image stays if it passes them.
+6. **Store the result in `assets/`** with alt text that says what it shows, and keep the capture script when the owner agrees. Everything in the picture that matters is also written in the text.
+7. If you cannot capture it, use a text example and tell the owner which moment is missing and why.
 
 ---
 
 ### Phase 5: README
 
-Read [references/readme-guide.md](references/readme-guide.md) before writing. It holds the section order, the shape per project type, the agent-friendly command rules, and before/after examples. [references/evidence.md](references/evidence.md) explains where the rules come from and how strong each source is; read it only to justify or change a rule.
+Read [references/readme-guide.md](references/readme-guide.md) before writing. It holds the section order, the shape per project type, the special situations (fork, coursework, unfinished, private, another language, many repositories), the agent-friendly command rules, and before/after examples. [references/evidence.md](references/evidence.md) explains where the rules come from and how strong each source is; read it only to justify or change a rule.
 
 1. **Collect facts first.** From the code, manifest, `--help` output, and tests, note: what it is, who it is for, the problem it solves, what it does today, requirements, install command, first useful command and its result, limits, and status. Mark what you could not verify.
 2. **Ask the owner for what the repository cannot tell**: why it exists, and what it does better or worse than the obvious alternative. If they do not answer, leave it out. Never invent a motivation, a benchmark, or a user. A difference that the repository already states may stay, if the code supports it.
-3. **Find the pitch.** The README sells the project with true things. Write one tagline about what the reader gains, and pick the three or four abilities that would make someone try it. Each one is a strong short phrase followed by the concrete fact that proves it.
-4. **Write in the reader's order**: name, one plain sentence, preview, features, install, use, limits, links. Drop any section with nothing specific to say.
-5. **Cut with the swap test.** Replace the project name with another project's. Delete or make specific every sentence that would still be true.
+3. **Find the pitch.** Name what people do today without the project, then draft five headlines from different angles and keep the one that can be pictured, is true, and fits no other project. Keep the owner's own line when it already has that energy.
+4. **Write the storefront, move the manual.** Headline, preview, three or four one-line features, one block to start, links. Aim for 40 to 80 lines. Options, configuration, internals, and edge cases go to `docs/` or `CONTRIBUTING.md`, never silently deleted.
+5. **Strip the technique from the features.** Each line says what the reader gets or stops doing, in 6 to 14 plain words after the hook. Read them as someone who never saw the code, and ask "so what?" after each one. Then replace the project name with another: rewrite every line that still works.
 6. **Run the check** and fix every error. Treat warnings as questions, not orders:
    ```sh
    python3 <skill-dir>/scripts/check_readme.py README.md
@@ -131,7 +136,8 @@ Read [references/readme-guide.md](references/readme-guide.md) before writing. It
    - Servers: use a free port, check that your own process answered, then stop only that process.
    - Interactive programs: start them in a pseudo-terminal, or list them as not run.
    - Never run a step that publishes, pays, or deletes just to test it.
-8. **Test with a fresh reader.** Using only the README text, answer: What is it? Who is it for? What can it do? How do I install it? What do I type first, and what should I see? What does it not do? Would you try it, and because of which line? Rewrite whatever cannot be answered. Use a subagent without project context when the user allows subagents. If you answer yourself, you already know the project: report this step as a self-check, not as a test.
+   - Install from the README, not from your cache: an unpinned dependency may have broken since the last commit. If so, write the version that works and tell the owner.
+8. **Test with a fresh reader.** Using only the README text, answer: What is it? Who is it for? What can it do? How do I start, and what should I see? Would you try it, and because of which line? Which line would you skip? Rewrite whatever cannot be answered, and cut what was skipped. Use a subagent without project context when the user allows subagents. If you answer yourself, you already know the project: report this step as a self-check, not as a test.
 
 House style, chosen by the owner: one emoji in the title that fits the project, none in section headings; one line of up to three small badges; a centered header, from the title to the preview; no em dashes; `-`, `:`, or a new sentence instead. To polish a README, keep its voice and edit locally. To rewrite one, keep its facts and any phrase that is clearly the owner's, then apply this guide. House style applies in both cases.
 
