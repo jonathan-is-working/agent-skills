@@ -15,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATOR = REPO_ROOT / "scripts" / "validate_skills.py"
 VAULT_SCRIPT = REPO_ROOT / "skills" / "project-skill-curator" / "scripts" / "vault.py"
 INTEGRITY_SCRIPT = REPO_ROOT / "skills" / "rapport-fr" / "scripts" / "check_integrity.py"
+README_SCRIPT = REPO_ROOT / "skills" / "public-ready" / "scripts" / "check_readme.py"
 DESIGN_MD_SCRIPT = REPO_ROOT / "skills" / "design-md" / "scripts" / "design_md.py"
 
 
@@ -331,6 +332,52 @@ class TestDesignMdSkill(unittest.TestCase):
             res_bad = run_py(DESIGN_MD_SCRIPT, "show", "../SKILL.md")
             self.assertNotEqual(res_bad.returncode, 0)
             self.assertIn("Invalid slug", res_bad.stderr)
+
+
+class TestReadmeCheck(unittest.TestCase):
+    GOOD = (
+        "# ff\n\nff finds files by name.\n\n## Install\n\n```sh\ncargo install --path .\n```\n\n"
+        "## Use\n\n```sh\nff notes\n```\n\nSee [help](CONTRIBUTING.md).\n"
+    )
+
+    def check(self, text: str, *args: str) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            readme = Path(tmp) / "README.md"
+            readme.write_text(text, encoding="utf-8")
+            (Path(tmp) / "CONTRIBUTING.md").write_text("# Contributing\n", encoding="utf-8")
+            return run_py(README_SCRIPT, str(readme), *args)
+
+    def test_plain_readme_is_clean(self) -> None:
+        proc = self.check(self.GOOD, "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+
+    def test_specific_heading_counts_as_use(self) -> None:
+        proc = self.check(self.GOOD.replace("## Use", "## Find your first file"), "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+
+    def test_missing_use_section_warns(self) -> None:
+        proc = self.check(self.GOOD.split("## Use")[0])
+        self.assertIn("no heading about using it", proc.stdout)
+
+    def test_broken_link_and_placeholder_are_errors(self) -> None:
+        proc = self.check(self.GOOD + "\n[Guide](docs/none.md)\n\nMore coming soon.\n")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("broken local link: docs/none.md", proc.stdout)
+        self.assertIn("placeholder", proc.stdout)
+
+    def test_template_text_only_warns(self) -> None:
+        slop = self.GOOD.replace("## Install", "## \U0001F680 Install").replace("## Use", "## \u2728 Use")
+        slop += "\nA seamless tool.\n" + "".join(f"- **Item {i}** - text\n" for i in range(4))
+        proc = self.check(slop)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("emoji in 2 headings", proc.stdout)
+        self.assertIn("'seamless'", proc.stdout)
+        self.assertIn("4 bullets share the shape", proc.stdout)
+        self.assertEqual(self.check(slop, "--strict").returncode, 1)
+
+    def test_code_is_not_read_as_prose(self) -> None:
+        proc = self.check(self.GOOD + "\n```sh\n# seamless [x](missing.md)\necho TBD\n```\n", "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ python3 -m unittest discover -s tests -v
 python3 -m py_compile scripts/validate_skills.py tests/test_skills.py \
   skills/design-md/scripts/design_md.py \
   skills/project-skill-curator/scripts/*.py \
+  skills/public-ready/scripts/check_readme.py \
   skills/rapport-fr/scripts/check_integrity.py
 bash -n skills/project-skill-curator/scripts/sync_vault.sh
 bash -n scripts/install_global.sh
